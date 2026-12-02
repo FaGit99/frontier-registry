@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "id": "q-anaes-ml-02",
+  "type": "question",
+  "domain": [
+    "anaesthesia",
+    "machine-learning",
+    "haemodynamics"
+  ],
+  "question": "Does Hypotension Prediction Index-guided management reduce postoperative AKI or complications?",
+  "tier": 0,
+  "status": "proposed",
+  "statement": "Raised by the HPI literature; one multicentre RCT in abdominal surgery has reported on it (see linked answer). Other surgery types open.",
+  "source": {
+    "identifier": "PMID:39746186",
+    "licence": "pointer-only",
+    "location": "Abstract, conclusions",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), pilot seeding",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "legacy_id": "ML-02"
+}

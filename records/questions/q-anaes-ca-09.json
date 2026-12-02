@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "id": "q-anaes-ca-09",
+  "type": "question",
+  "domain": [
+    "anaesthesia",
+    "pain"
+  ],
+  "question": "How can anaesthesiologists improve pain control after surgery?",
+  "tier": 3,
+  "status": "proposed",
+  "statement": "Top-10 priority (rank 9) of the Canadian CAR PSP (2020); the PSP checked it against the literature. Not re-checked since.",
+  "source": {
+    "identifier": "PMCID:PMC7214488",
+    "licence": "pointer-only",
+    "location": "Table 7 (top ten priorities)",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), pilot seeding",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "legacy_id": "CA-09"
+}

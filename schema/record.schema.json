@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FaGit99/frontier-registry/schema/record.schema.json",
+  "title": "Frontier Registry record",
+  "description": "One record = one question, one answer, or one piece of evidence. Answers point to questions; evidence points to answers or questions.",
+  "type": "object",
+  "required": ["schema_version", "id", "type", "domain", "statement", "source", "provenance", "created"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "id": {
+      "type": "string",
+      "pattern": "^(q|a|e)-[a-z0-9]+(-[a-z0-9]+)+$",
+      "description": "Prefix q-/a-/e- must match type. Second part is the domain short code, e.g. q-anaes-uk-01."
+    },
+    "type": { "enum": ["question", "answer", "evidence"] },
+    "domain": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+    },
+    "statement": {
+      "type": "string", "minLength": 20, "maxLength": 600,
+      "description": "What the source says, in the contributor's OWN words. Never copied text."
+    },
+    "source": {
+      "type": "object",
+      "required": ["identifier", "licence", "location", "retrieved"],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "pattern": "^(PMID:[0-9]+|PMCID:PMC[0-9]+|DOI:10\\..+|arXiv:[0-9]{4}\\.[0-9]{4,5}(v[0-9]+)?|URL:https://.+)$"
+        },
+        "licence": {
+          "enum": ["CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC", "CC-BY-NC-SA", "CC-BY-NC-ND", "CC-BY-ND", "public-domain", "pointer-only"],
+          "description": "Licence of the source. 'pointer-only' = source not openly licensed; record holds only a pointer and an own-words statement."
+        },
+        "location": { "type": "string", "minLength": 3, "description": "Where in the source, e.g. 'Abstract', 'Table 7', 'Discussion'." },
+        "retrieved": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["method", "contributor"],
+      "properties": {
+        "method": { "enum": ["human", "ai-assisted", "automated"] },
+        "contributor": { "type": "string", "pattern": "^[A-Za-z0-9-]+$", "description": "GitHub username." },
+        "tool": { "type": "string" },
+        "model": { "type": "string", "description": "Model name and version if AI was used." }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "method": { "enum": ["ai-assisted", "automated"] } } },
+          "then": { "required": ["method", "contributor", "tool"] }
+        }
+      ]
+    },
+    "created": { "type": "string", "format": "date" },
+    "legacy_id": { "type": "string" },
+    "notes": { "type": "string", "maxLength": 1000 },
+
+    "question": { "type": "string", "minLength": 10, "maxLength": 300 },
+    "tier": { "enum": [0, 1, 2, 3] },
+    "status": {
+      "enum": ["proposed", "confirmed-open", "claimed", "evidence-submitted", "reviewed", "closed", "partially-closed", "already-answered", "reopened"]
+    },
+
+    "answers": { "type": "string", "pattern": "^q-", "description": "ID of the question this answer addresses." },
+    "verdict": { "enum": ["answers", "partially-answers", "contradicts-premise", "no-answer-found"] },
+    "scope": { "type": "string", "description": "Populations/settings the answer covers." },
+    "evidence_ids": { "type": "array", "items": { "type": "string", "pattern": "^e-" } },
+
+    "supports": { "type": "string", "pattern": "^(q|a)-", "description": "ID of the answer or question this evidence bears on." },
+    "kind": { "enum": ["rct", "systematic-review", "observational", "dataset-and-code", "proof", "guideline", "other"] },
+    "direction": { "enum": ["supports", "refutes", "inconclusive"] }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "question" } } },
+      "then": {
+        "required": ["question", "tier", "status"],
+        "properties": { "id": { "pattern": "^q-" } },
+        "not": { "anyOf": [ { "required": ["answers"] }, { "required": ["supports"] } ] }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "answer" } } },
+      "then": {
+        "required": ["answers", "verdict", "scope"],
+        "properties": { "id": { "pattern": "^a-" } },
+        "not": { "anyOf": [ { "required": ["tier"] }, { "required": ["supports"] } ] }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "evidence" } } },
+      "then": {
+        "required": ["supports", "kind", "direction"],
+        "properties": { "id": { "pattern": "^e-" } },
+        "not": { "anyOf": [ { "required": ["tier"] }, { "required": ["answers"] } ] }
+      }
+    }
+  ]
+}

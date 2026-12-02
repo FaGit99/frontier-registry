@@ -1,0 +1,25 @@
+name: Dispute a record
+description: A question is not really open, an answer is wrong, or evidence is misrepresented.
+title: "[dispute] "
+labels: ["dispute"]
+body:
+  - type: input
+    id: rid
+    attributes:
+      label: Record ID
+      placeholder: a-anaes-ml-02-1
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources supporting your view
+      description: PMID, PMCID, DOI or URL, one per line.
+    validations:
+      required: true

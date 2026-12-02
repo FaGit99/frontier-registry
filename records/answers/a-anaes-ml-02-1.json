@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.1",
+  "id": "a-anaes-ml-02-1",
+  "type": "answer",
+  "domain": [
+    "anaesthesia",
+    "machine-learning",
+    "haemodynamics"
+  ],
+  "answers": "q-anaes-ml-02",
+  "verdict": "partially-answers",
+  "scope": "Major abdominal surgery; one multicentre RCT. Does not cover cardiac or other non-abdominal surgery.",
+  "evidence_ids": [
+    "e-anaes-hpi-aki-rct-2025"
+  ],
+  "statement": "In major abdominal surgery, HPI-guided management did not lower postoperative AKI or overall complications compared with standard care in a 28-hospital RCT.",
+  "source": {
+    "identifier": "PMID:39746186",
+    "licence": "pointer-only",
+    "location": "Abstract, conclusions",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), pilot seeding",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02"
+}

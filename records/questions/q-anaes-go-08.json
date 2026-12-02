@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "id": "q-anaes-go-08",
+  "type": "question",
+  "domain": [
+    "anaesthesia",
+    "sustainability"
+  ],
+  "question": "How should environmental impact be weighed against clinical outcomes and cost?",
+  "tier": 1,
+  "status": "proposed",
+  "statement": "Top-10 priority (rank 8) of the Greener Operations JLA PSP, agreed at the June 2022 workshop. Not re-checked since.",
+  "source": {
+    "identifier": "PMCID:PMC10069275",
+    "licence": "CC-BY-NC",
+    "location": "Abstract, top-10 list",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), pilot seeding",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "legacy_id": "GO-08"
+}

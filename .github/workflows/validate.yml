@@ -1,0 +1,36 @@
+name: Validate records
+
+on:
+  pull_request:
+    paths: ["records/**", "schema/**", "tools/**"]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: List record files added in this pull request
+        id: added
+        if: github.event_name == 'pull_request'
+        run: |
+          files=$(git diff --name-only --diff-filter=A "origin/${{ github.base_ref }}...HEAD" -- 'records/*.json' 'records/**/*.json' | tr '\n' ' ')
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+      - name: Validate
+        run: python tools/validate.py --added ${{ steps.added.outputs.files }}
+      - name: Build register view
+        run: python tools/build_register.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: register
+          path: register.csv

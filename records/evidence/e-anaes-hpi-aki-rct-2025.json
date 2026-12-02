@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "id": "e-anaes-hpi-aki-rct-2025",
+  "type": "evidence",
+  "domain": [
+    "anaesthesia",
+    "machine-learning",
+    "haemodynamics"
+  ],
+  "supports": "a-anaes-ml-02-1",
+  "kind": "rct",
+  "direction": "supports",
+  "statement": "Multicentre randomised trial across 28 hospitals (Oct 2022 to Feb 2024) comparing HPI-guided haemodynamic therapy with real-world standard care in major abdominal surgery; no reduction in postoperative AKI or overall complications.",
+  "source": {
+    "identifier": "PMID:39746186",
+    "licence": "pointer-only",
+    "location": "Abstract",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), pilot seeding",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "Anesthesiology 2025;142(4):639-654."
+}

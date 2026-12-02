@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "id": "q-anaes-uk-08",
+  "type": "question",
+  "domain": [
+    "anaesthesia",
+    "recovery-pathways"
+  ],
+  "question": "Do enhanced recovery programmes improve short- and long-term outcomes?",
+  "tier": 0,
+  "status": "proposed",
+  "statement": "Agreed as unanswered at the UK JLA Anaesthesia and Perioperative Care PSP workshop (May 2015). Not re-checked since.",
+  "source": {
+    "identifier": "PMID:26674506",
+    "licence": "pointer-only",
+    "location": "Abstract, top-ten list",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), pilot seeding",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "legacy_id": "UK-08"
+}
