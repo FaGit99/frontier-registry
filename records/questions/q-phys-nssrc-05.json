@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.2",
+  "id": "q-phys-nssrc-05",
+  "type": "question",
+  "domain": [
+    "nuclear-physics",
+    "neutron-stars",
+    "short-range-correlations"
+  ],
+  "question": "Which observables could reveal short-range correlations in neutron stars unambiguously, rather than effects other physics could mimic?",
+  "tier": 1,
+  "status": "proposed",
+  "context": {
+    "area": {
+      "domain": "Physical Sciences",
+      "field": "Physics and Astronomy",
+      "subfield": "Nuclear and High Energy Physics",
+      "assigned_by": "contributor"
+    },
+    "related_areas": [
+      "Pulsars and Gravitational Waves Research",
+      "Nuclear physics research studies",
+      "Quantum Chromodynamics and Particle Interactions"
+    ],
+    "document": {
+      "identifier": "arXiv:2512.23455",
+      "title": "Neutron star equation of state with Nucleon short-range correlations: A concise review and open issues",
+      "year": 2026,
+      "licence": "CC0",
+      "openalex_id": "W7166644276",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Section C, open issue (5) 'Are There Clear Probes of SRC-HMT Effects in NSs?'",
+    "abstract": "Studies usually test SRC effects by changing the EOS and computing mass-radius relations, tidal deformabilities or proton fractions. But the stellar structure (TOV) equations do not depend on composition: any EOS gives a mass-radius curve, so SRC effects could be mimicked by other ingredients of the EOS. The authors ask for observables that reveal SRCs uniquely, pointing by analogy to work showing that the magnetic-type Love number can separate neutron stars from quark stars where the electric-type Love number cannot."
+  },
+  "statement": "Current tests of SRC effects go through the EOS, which other physics can mimic; distinctive probes are missing.",
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "Area corrected from OpenAlex primary subfield 'Astronomy and Astrophysics' to 'Nuclear and High Energy Physics': the paper's arXiv primary category is nucl-th. Licence CC0 is the arXiv version's licence (arXiv abstract page, checked 2026-12-02); the journal version (Mod. Phys. Lett. A, 2630005, 2026) may differ. Tiers in this registry were defined for clinical work; here Tier 1 = computation with public models or data, Tier 3 = needs new experiments or observations."
+}

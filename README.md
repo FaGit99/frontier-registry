@@ -5,6 +5,7 @@ An open register of **unanswered research questions**, the **answers** proposed 
 Pilot domains:
 - **Anaesthesia and perioperative care**: 34 seed questions from three published research-priority lists and recent ML literature.
 - **Dermatology**: 6 questions raised by a 2025 systematic review of AI for skin-disease diagnosis in low- and middle-income countries (PMID 41023774), with partial answers and evidence for 3 of them (`q-derm-lmic-*`).
+- **Physics**: 5 questions on nucleon short-range correlations in neutron-star matter, raised by a 2025 review (arXiv:2512.23455), with a partial answer for 1 of them (`q-phys-nssrc-*`). The tiers were defined for clinical work; for physics read Tier 1 as computation with public models or data and Tier 3 as needing new experiments or observations.
 
 ## How it works
 

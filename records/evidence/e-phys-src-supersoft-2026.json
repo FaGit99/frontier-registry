@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.2",
+  "id": "e-phys-src-supersoft-2026",
+  "type": "evidence",
+  "domain": [
+    "nuclear-physics",
+    "neutron-stars",
+    "short-range-correlations"
+  ],
+  "supports": "a-phys-nssrc-03-1",
+  "kind": "other",
+  "direction": "supports",
+  "statement": "Nonlinear Walecka model with SRC-HMT momentum distribution: analytical symmetry-energy curvature Ksym, substantially more negative than with a free Fermi gas; symmetry energy peaks at low supra-saturation density then falls, while pressure still supports massive stars and radii and tidal deformabilities fit GW170817.",
+  "source": {
+    "identifier": "arXiv:2611.25913",
+    "licence": "CC-BY",
+    "location": "Abstract",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "Zhu, Cai, Ma; arXiv preprint posted 2026-11-19, not peer reviewed as far as checked. Shares two authors with the raising review."
+}

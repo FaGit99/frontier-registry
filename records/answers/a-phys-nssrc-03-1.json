@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.2",
+  "id": "a-phys-nssrc-03-1",
+  "type": "answer",
+  "domain": [
+    "nuclear-physics",
+    "neutron-stars",
+    "short-range-correlations"
+  ],
+  "answers": "q-phys-nssrc-03",
+  "verdict": "partially-answers",
+  "scope": "One model family (nonlinear Walecka), one research group overlapping with the review's authors, preprint; does not test the non-relativistic models that give the opposite sign.",
+  "evidence_ids": [
+    "e-phys-src-supersoft-2026"
+  ],
+  "statement": "In one relativistic model, SRCs act mainly through a strongly negative symmetry-energy curvature, softening the symmetry energy at high density while keeping enough pressure for massive stars; why other model families give the opposite sign remains open.",
+  "source": {
+    "identifier": "arXiv:2611.25913",
+    "licence": "CC-BY",
+    "location": "Abstract",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02"
+}

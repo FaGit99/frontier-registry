@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.2",
+  "id": "e-phys-hic-pion-hmt-2026",
+  "type": "evidence",
+  "domain": [
+    "nuclear-physics",
+    "neutron-stars",
+    "short-range-correlations"
+  ],
+  "supports": "q-phys-nssrc-01",
+  "kind": "other",
+  "direction": "inconclusive",
+  "statement": "Transport simulations of Au+Au collisions at intermediate energies: adding the SRC-induced high-momentum tail and in-medium NN inelastic cross sections to UrQMD reproduces pion yields and the pi-/pi+ ratio better. Shows pion production is sensitive to the tail but entangled with cross-section effects; it does not determine the tail at neutron-star densities.",
+  "source": {
+    "identifier": "arXiv:2609.25818",
+    "licence": "CC0",
+    "location": "Abstract",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "arXiv 2609.25818v2. Bears on the heavy-ion probe route the review suggests; not an answer."
+}
