@@ -3,8 +3,9 @@
 
 Step 1  crawl   Search PubMed, scan abstracts for sentences that signal an open question,
                 write DRAFT records to drafts/ (not submittable yet).
-Step 2  (you)   Open each draft. Read the source. Fill in "question" and "statement" in your
-                OWN words, set tier, delete drafts that are not real open questions.
+Step 2  (you)   Open each draft. Read the source. Write "question", "statement" and
+                "context.abstract" in your OWN words, check tier and the OpenAlex area,
+                delete drafts that are not real open questions.
 Step 3  promote Strip helper fields, validate, and move the record into records/questions/.
 
 Rules built in:
@@ -31,6 +32,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from openalex import context_from_openalex  # noqa: E402
 
 TOOL_NAME = "frontier-crawler 0.1"
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
@@ -93,28 +97,42 @@ def parse_articles(xml_text: str) -> list:
     return out
 
 
+def draft_context(article: dict, sent_no: int, today: str) -> dict:
+    """Levels 1-3 from OpenAlex, level 4 from the match; the abstract is left for the contributor."""
+    ident = f"PMID:{article['pmid']}"
+    try:
+        ctx = context_from_openalex(ident, today)
+    except Exception as exc:  # OpenAlex unreachable or no topic: contributor fills area by hand
+        print(f"  OpenAlex lookup failed for {ident} ({exc}); fill context.area by hand")
+        ctx = {
+            "area": {"domain": "", "field": "", "subfield": "", "assigned_by": "contributor"},
+            "related_areas": [],
+            "document": {"identifier": ident, "title": article["title"], "year": 0,
+                         "licence": "pointer-only", "retrieved": today},
+        }
+    ctx["section"] = f"Abstract, sentence {sent_no}"
+    ctx["abstract"] = ""
+    return ctx
+
+
 def make_draft(article: dict, sent_no: int, sentence: str, domain: str, contributor: str, today: str) -> dict:
     return {
-        "schema_version": "0.1",
+        "schema_version": "0.2",
         "id": f"q-{domain}-pmid{article['pmid']}-{sent_no}",
         "type": "question",
         "domain": [domain],
         "question": "",
         "tier": 0,
         "status": "proposed",
+        "context": draft_context(article, sent_no, today),
         "statement": "",
-        "source": {
-            "identifier": f"PMID:{article['pmid']}",
-            "licence": "pointer-only",
-            "location": f"Abstract, sentence {sent_no}",
-            "retrieved": today,
-        },
         "provenance": {"method": "automated", "contributor": contributor, "tool": TOOL_NAME},
         "created": today,
         "_hint": {
             "title": article["title"],
             "matched_sentence": sentence,
-            "todo": "Write 'question' and 'statement' in your own words, check tier, then run promote. "
+            "todo": "Write 'question', 'statement' and 'context.abstract' in your own words, check tier and "
+                    "context.area, then run promote. "
                     "Delete this draft if it is not a genuine open question.",
         },
     }
@@ -159,6 +177,8 @@ def cmd_promote(args) -> int:
     if args.model:
         rec["provenance"]["model"] = args.model
     missing = [k for k in ("question", "statement") if not rec.get(k, "").strip()]
+    if not rec.get("context", {}).get("abstract", "").strip():
+        missing.append("context.abstract")
     if missing:
         print(f"Not promoted: fill in {', '.join(missing)} first (in your own words).")
         return 1

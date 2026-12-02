@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "id": "q-anaes-ml-02",
   "type": "question",
   "domain": [
@@ -7,22 +7,39 @@
     "machine-learning",
     "haemodynamics"
   ],
+  "legacy_id": "ML-02",
   "question": "Does Hypotension Prediction Index-guided management reduce postoperative AKI or complications?",
   "tier": 0,
   "status": "proposed",
-  "statement": "Raised by the HPI literature; one multicentre RCT in abdominal surgery has reported on it (see linked answer). Other surgery types open.",
-  "source": {
-    "identifier": "PMID:39746186",
-    "licence": "pointer-only",
-    "location": "Abstract, conclusions",
-    "retrieved": "2026-12-02"
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Anesthesiology and Pain Medicine",
+      "assigned_by": "openalex"
+    },
+    "related_areas": [
+      "Anesthesia and Pain Management",
+      "Anesthesia and Sedative Agents",
+      "Artificial Intelligence in Healthcare and Education"
+    ],
+    "document": {
+      "identifier": "PMID:39322472",
+      "title": "Machine learning-augmented interventions in perioperative care: a systematic review and meta-analysis",
+      "year": 2024,
+      "licence": "CC-BY-NC-ND",
+      "openalex_id": "W4402766853",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Results, 'Impact of interventions on postoperative complications'; Discussion",
+    "abstract": "The Hypotension Prediction Index (HPI) is a machine-learning algorithm that uses the arterial pressure waveform to warn of impending hypotension (mean arterial pressure below 65 mmHg). In a 2024 systematic review, trials showed that HPI shortened hypotension, but the four trials that reported postoperative complications, including acute kidney injury, found no significant improvement. The review's authors note those trials were not powered to detect such differences, so whether HPI-guided care prevents complications remained open. A later 28-hospital RCT in major abdominal surgery has reported on it (see the linked answer)."
   },
+  "statement": "Raised in a 2024 systematic review: HPI trials did not show fewer postoperative complications but were underpowered. Partly addressed since by a multicentre RCT.",
   "provenance": {
     "method": "ai-assisted",
     "contributor": "FaGit99",
     "tool": "Claude (claude.ai), pilot seeding",
     "model": "claude-opus-5-5"
   },
-  "created": "2026-12-02",
-  "legacy_id": "ML-02"
+  "created": "2026-12-02"
 }

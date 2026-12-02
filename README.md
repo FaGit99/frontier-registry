@@ -7,7 +7,7 @@ Pilot domain: **anaesthesia and perioperative care** (34 seed questions from thr
 ## How it works
 
 ```
-records/questions/   one JSON file per open question     (id starts with q-)
+records/questions/   one JSON file per open question     (id starts with q-, with five-level context)
 records/answers/     one JSON file per proposed answer   (id starts with a-, points to a question)
 records/evidence/    one JSON file per piece of evidence (id starts with e-, points to an answer or question)
 schema/              record.schema.json: the format every record must follow
@@ -20,6 +20,24 @@ tools/               validate.py, frontier_crawler.py, build_register.py
 4. **Status** of a question is changed only by maintainers, after review. New questions always start as `proposed`.
 
 Issues are for people: claiming a question, disputing a record. Records themselves are never submitted as issues.
+
+## Five levels of context for every question
+
+Each question record carries its context from broad to narrow, so a reader (or an AI) can place it without opening the paper:
+
+| Level | Field in the record | Example (q-anaes-ml-02) | Filled by |
+|---|---|---|---|
+| 1. Scientific area | `context.area` (domain > field > subfield) | Health Sciences > Medicine > Anesthesiology and Pain Medicine | OpenAlex, checked by contributor |
+| 2. Related areas of the paper | `context.related_areas` | Anesthesia and Pain Management; AI in Healthcare and Education | OpenAlex topics |
+| 3. The paper that raised the question | `context.document` | 2024 systematic review, PMID 39322472 | OpenAlex metadata |
+| 4. Section in the paper | `context.section` | Results, postoperative complications; Discussion | Contributor |
+| 5. The question | `question` | Does HPI-guided management reduce postoperative AKI or complications? | Contributor |
+
+Plus `context.abstract`: 150 to 1,500 characters, in the contributor's own words, on what is known, what the paper says is missing, and why it matters.
+
+Levels 1 to 3 use the [OpenAlex](https://openalex.org) classification (4 domains, 26 fields, 252 subfields, about 4,500 topics). OpenAlex assigns topics with a model, so they can be wrong: if you correct the area, set `assigned_by` to `contributor`. Get the levels for any paper with `python tools/openalex.py PMID:39322472`.
+
+**Pilot status:** the 32 questions from the priority-setting lists have context abstracts that describe only where the question came from. Writing their subject-matter context is an open Tier 0 task (see `notes` in each record).
 
 ## Tiers: what a question needs
 
@@ -50,7 +68,7 @@ python tools/build_register.py    # write register.csv (one row per question)
 
 ## Status of this repository
 
-Pilot, schema version 0.1. The format will change as we learn; changes go through pull requests.
+Pilot, schema version 0.2. The format will change as we learn; changes go through pull requests.
 
 ## Licence: free for any purpose, by anyone
 

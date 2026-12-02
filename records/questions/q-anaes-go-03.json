@@ -1,21 +1,39 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "id": "q-anaes-go-03",
   "type": "question",
   "domain": [
     "anaesthesia",
     "sustainability"
   ],
+  "legacy_id": "GO-03",
   "question": "How can perioperative staff be encouraged to adopt sustainable practice?",
   "tier": 3,
   "status": "proposed",
-  "statement": "Top-10 priority (rank 3) of the Greener Operations JLA PSP, agreed at the June 2022 workshop. Not re-checked since.",
-  "source": {
-    "identifier": "PMCID:PMC10069275",
-    "licence": "CC-BY-NC",
-    "location": "Abstract, top-10 list",
-    "retrieved": "2026-12-02"
+  "context": {
+    "area": {
+      "domain": "Physical Sciences",
+      "field": "Environmental Science",
+      "subfield": "Environmental Engineering",
+      "assigned_by": "openalex"
+    },
+    "related_areas": [
+      "Environmental Impact and Sustainability",
+      "Healthcare Facilities Design and Sustainability",
+      "Healthcare and Environmental Waste Management"
+    ],
+    "document": {
+      "identifier": "PMCID:PMC10069275",
+      "title": "Greener Operations: a James Lind Alliance Priority Setting Partnership to define research priorities in environmentally sustainable perioperative practice through a structured consensus approach",
+      "year": 2023,
+      "licence": "CC-BY-NC",
+      "openalex_id": "W4361214960",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Abstract, top-10 list",
+    "abstract": "This question comes from Greener Operations, a James Lind Alliance Priority Setting Partnership on environmentally sustainable perioperative practice in the UK (BMJ Open 2023). It is ranked 3 of the top 10 research priorities agreed at the partnership's final workshop in June 2022."
   },
+  "statement": "Top-10 priority (rank 3) of the Greener Operations JLA PSP, agreed at the June 2022 workshop. Not re-checked since.",
   "provenance": {
     "method": "ai-assisted",
     "contributor": "FaGit99",
@@ -23,5 +41,5 @@
     "model": "claude-opus-5-5"
   },
   "created": "2026-12-02",
-  "legacy_id": "GO-03"
+  "notes": "Context abstract covers the question's origin only; the subject-matter context (what is known, what is missing) is still to be written. Tier 0 task."
 }

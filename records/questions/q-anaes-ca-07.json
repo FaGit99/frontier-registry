@@ -1,21 +1,39 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "id": "q-anaes-ca-07",
   "type": "question",
   "domain": [
     "anaesthesia",
     "preoperative-preparation"
   ],
+  "legacy_id": "CA-07",
   "question": "Which preparation, treatment or assessment before anaesthesia improves outcomes?",
   "tier": 0,
   "status": "proposed",
-  "statement": "Top-10 priority (rank 7) of the Canadian CAR PSP (2020); the PSP checked it against the literature. Not re-checked since.",
-  "source": {
-    "identifier": "PMCID:PMC7214488",
-    "licence": "pointer-only",
-    "location": "Table 7 (top ten priorities)",
-    "retrieved": "2026-12-02"
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Anesthesiology and Pain Medicine",
+      "assigned_by": "openalex"
+    },
+    "related_areas": [
+      "Anesthesia and Pain Management",
+      "Global Health and Surgery",
+      "Mental Health and Patient Involvement"
+    ],
+    "document": {
+      "identifier": "PMCID:PMC7214488",
+      "title": "Top ten priorities for anesthesia and perioperative research: a report from the Canadian Anesthesia Research Priority Setting Partnership",
+      "year": 2020,
+      "licence": "CC-BY-NC",
+      "openalex_id": "W3012506973",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Table 7 (top ten priorities)",
+    "abstract": "This question comes from the Canadian Anesthesia Research Priority Setting Partnership (CAR PSP), published in 2020 in the Canadian Journal of Anesthesia, where it is ranked 7 of the top ten research priorities. The partnership checked its candidate questions against existing research before ranking them."
   },
+  "statement": "Top-10 priority (rank 7) of the Canadian CAR PSP (2020); the PSP checked it against the literature. Not re-checked since.",
   "provenance": {
     "method": "ai-assisted",
     "contributor": "FaGit99",
@@ -23,5 +41,5 @@
     "model": "claude-opus-5-5"
   },
   "created": "2026-12-02",
-  "legacy_id": "CA-07"
+  "notes": "Context abstract covers the question's origin only; the subject-matter context (what is known, what is missing) is still to be written. Tier 0 task."
 }

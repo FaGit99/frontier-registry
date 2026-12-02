@@ -1,21 +1,39 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "id": "q-anaes-uk-03",
   "type": "question",
   "domain": [
     "anaesthesia",
     "long-term-effects"
   ],
+  "legacy_id": "UK-03",
   "question": "What long-term harm can anaesthesia cause, especially after repeated anaesthetics?",
   "tier": 2,
   "status": "proposed",
-  "statement": "Agreed as unanswered at the UK JLA Anaesthesia and Perioperative Care PSP workshop (May 2015). Not re-checked since.",
-  "source": {
-    "identifier": "PMID:26674506",
-    "licence": "pointer-only",
-    "location": "Abstract, top-ten list",
-    "retrieved": "2026-12-02"
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Anesthesiology and Pain Medicine",
+      "assigned_by": "openalex"
+    },
+    "related_areas": [
+      "Anesthesia and Pain Management",
+      "Global Health and Surgery",
+      "Cardiac, Anesthesia and Surgical Outcomes"
+    ],
+    "document": {
+      "identifier": "PMID:26674506",
+      "title": "Identifying research priorities in anaesthesia and perioperative care: final report of the joint National Institute of Academic Anaesthesia/James Lind Alliance Research Priority Setting Partnership",
+      "year": 2015,
+      "licence": "CC-BY-NC",
+      "openalex_id": "W2205068026",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Abstract, top-ten list",
+    "abstract": "This question comes from the James Lind Alliance Priority Setting Partnership on anaesthesia and perioperative care in the UK, in which 45 organisations of professionals, patients and carers took part. Submitted questions were checked against existing research and shortlisted to 25; at the final workshop in May 2015, 23 stakeholders (13 professionals, 10 patients or carers) agreed the top 10, which include this question."
   },
+  "statement": "Agreed as unanswered at the UK JLA Anaesthesia and Perioperative Care PSP workshop (May 2015). Not re-checked since.",
   "provenance": {
     "method": "ai-assisted",
     "contributor": "FaGit99",
@@ -23,5 +41,5 @@
     "model": "claude-opus-5-5"
   },
   "created": "2026-12-02",
-  "legacy_id": "UK-03"
+  "notes": "Context abstract covers the question's origin only; the subject-matter context (what is known, what is missing) is still to be written. Tier 0 task."
 }

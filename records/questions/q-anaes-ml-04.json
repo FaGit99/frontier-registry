@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "id": "q-anaes-ml-04",
   "type": "question",
   "domain": [
@@ -7,22 +7,39 @@
     "machine-learning",
     "vital-signs"
   ],
+  "legacy_id": "ML-04",
   "question": "Do intraoperative vital-sign prediction models trained at one centre generalise to other centres?",
   "tier": 1,
   "status": "proposed",
-  "statement": "VitalDB is a single-centre dataset (6,388 surgeries, Seoul); the VitalBench preprint proposes a multi-centre benchmark. Preprint, not peer reviewed.",
-  "source": {
-    "identifier": "arXiv:2511.13757",
-    "licence": "pointer-only",
-    "location": "Supplementary materials, dataset description",
-    "retrieved": "2026-12-02"
+  "context": {
+    "area": {
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "subfield": "Artificial Intelligence",
+      "assigned_by": "openalex"
+    },
+    "related_areas": [
+      "Machine Learning in Healthcare",
+      "Non-Invasive Vital Sign Monitoring",
+      "Healthcare Technology and Patient Monitoring"
+    ],
+    "document": {
+      "identifier": "arXiv:2511.13757",
+      "title": "VitalBench: A Rigorous Multicenter Benchmark for Long-Term Vital Sign Prediction in Intraoperative Care",
+      "year": 2025,
+      "licence": "pointer-only",
+      "openalex_id": "W4417131151",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Title and abstract",
+    "abstract": "VitalDB, a widely used open dataset of intraoperative vital-sign recordings (6,388 surgeries, CC BY 4.0), comes from a single hospital in Seoul, so models trained on it may perform differently elsewhere. The VitalBench preprint (2025) proposes a multi-centre benchmark for long-term vital-sign prediction during surgery to test such models across centres. It is a preprint and, as far as checked, not peer reviewed."
   },
+  "statement": "VitalDB is a single-centre dataset (6,388 surgeries, Seoul); the VitalBench preprint proposes a multi-centre benchmark. Preprint, not peer reviewed.",
   "provenance": {
     "method": "ai-assisted",
     "contributor": "FaGit99",
     "tool": "Claude (claude.ai), pilot seeding",
     "model": "claude-opus-5-5"
   },
-  "created": "2026-12-02",
-  "legacy_id": "ML-04"
+  "created": "2026-12-02"
 }

@@ -1,27 +1,44 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "id": "q-anaes-ml-01",
   "type": "question",
   "domain": [
     "anaesthesia",
     "machine-learning"
   ],
+  "legacy_id": "ML-01",
   "question": "Do ML-driven intraoperative interventions improve clinical outcomes, not only physiological ones?",
   "tier": 3,
   "status": "proposed",
-  "statement": "Systematic review of 13 RCTs (HPI 5, NoL 7, scheduling 1) found improved physiological endpoints but no demonstrated clinical benefit yet.",
-  "source": {
-    "identifier": "PMCID:PMC11589382",
-    "licence": "pointer-only",
-    "location": "Abstract and editor's key points",
-    "retrieved": "2026-12-02"
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Anesthesiology and Pain Medicine",
+      "assigned_by": "openalex"
+    },
+    "related_areas": [
+      "Anesthesia and Pain Management",
+      "Anesthesia and Sedative Agents",
+      "Artificial Intelligence in Healthcare and Education"
+    ],
+    "document": {
+      "identifier": "PMID:39322472",
+      "title": "Machine learning-augmented interventions in perioperative care: a systematic review and meta-analysis",
+      "year": 2024,
+      "licence": "CC-BY-NC-ND",
+      "openalex_id": "W4402766853",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Discussion; Conclusions",
+    "abstract": "Many machine-learning models have been built for perioperative care, but few have been tested as interventions in randomised trials. A 2024 systematic review found 13 such trials (HPI 5, NoL 7, one scheduling system), all single-centre and mostly in adults having elective non-cardiac surgery. HPI shortened intraoperative hypotension and NoL lowered pain scores in recovery, but no trial showed a benefit for clinical outcomes such as complications, length of stay or readmission. The authors attribute this partly to small trials and inconsistent outcome definitions, and call for adequately powered trials using standardised outcomes such as StEP-COMPAC."
   },
+  "statement": "Systematic review of 13 RCTs (HPI 5, NoL 7, scheduling 1) found improved physiological endpoints but no demonstrated clinical benefit yet.",
   "provenance": {
     "method": "ai-assisted",
     "contributor": "FaGit99",
     "tool": "Claude (claude.ai), pilot seeding",
     "model": "claude-opus-5-5"
   },
-  "created": "2026-12-02",
-  "legacy_id": "ML-01"
+  "created": "2026-12-02"
 }
