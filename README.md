@@ -52,4 +52,13 @@ python tools/build_register.py    # write register.csv (one row per question)
 
 Pilot, schema version 0.1. The format will change as we learn; changes go through pull requests.
 
-**Licence: not yet chosen.** Code and data licences must be decided by the maintainer before outside contributions are accepted.
+## Licence: free for any purpose, by anyone
+
+| What | Licence | File |
+|---|---|---|
+| The records (everything in `records/`) | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/): public-domain dedication | [LICENSE-DATA](LICENSE-DATA) |
+| Everything else (code, schema, documentation) | [MIT No Attribution (MIT-0)](https://opensource.org/license/MIT-0) | [LICENSE](LICENSE) |
+
+Neither requires attribution. Citing the registry is welcome but not required.
+
+**What CC0 covers:** the records themselves: questions, own-words statements, identifiers and metadata. It does not cover the papers and datasets that records point to; those keep their own licences, which is why every record names its source's licence.

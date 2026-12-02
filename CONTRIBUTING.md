@@ -1,6 +1,9 @@
 # Contributing
 
-Thank you for helping map what we do not yet know. There are three ways to contribute.
+Thank you for helping map what we do not yet know. 
+**Licence of contributions.** By opening a pull request you agree that records you submit are dedicated to the public domain under [CC0 1.0](LICENSE-DATA) and that code you submit is licensed under [MIT-0](LICENSE). Submit only what you have the right to release this way: your own words and your own code.
+
+There are three ways to contribute.
 
 ## 1. Check whether a question is still open (Tier 0, easiest)
 
