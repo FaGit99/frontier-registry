@@ -56,6 +56,8 @@ Levels 1 to 3 use the [OpenAlex](https://openalex.org) classification (4 domains
 
 `proposed` → `confirmed-open` → `claimed` → `evidence-submitted` → `reviewed` → `closed` / `partially-closed` / `already-answered` / `reopened`
 
+Every status change is recorded in the record's `reviews` list by a maintainer listed in `MAINTAINERS`; the automatic check rejects a status that the review history does not explain. Records may also carry free-form `extensions` for metadata the schema does not cover. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Rules
 
 - A question closes only with linked evidence and at least one independent human reviewer. AI never closes a question on its own.
@@ -73,7 +75,7 @@ pip install -r requirements-dev.txt && python -m pytest tests   # unit tests
 
 ## Status of this repository
 
-Pilot, schema version 0.2. The format will change as we learn; changes go through pull requests.
+Pilot, schema version 0.3. The format will change as we learn; changes go through pull requests.
 
 ## Licence: free for any purpose, by anyone
 

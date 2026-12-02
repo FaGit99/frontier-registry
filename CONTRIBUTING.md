@@ -77,6 +77,45 @@ Maintainers merge duplicates that slip through by keeping the older ID and recor
 
 Levels 1 to 3 of a question's context come from OpenAlex, which assigns topics with a model. Keep `assigned_by: "openalex"` only if you checked the area and left it unchanged. If you change `domain`, `field` or `subfield`, set `assigned_by: "contributor"` and give the reason in `notes` (for example the paper's arXiv primary category, or what the paper actually covers). Use OpenAlex's own subfield names, which you can look up at `https://api.openalex.org/subfields?search=<word>`.
 
-## Review history
+## Extensions: metadata the schema does not cover
 
-Schema 0.2 has no review fields. Until it does, the review record is the pull request: who reviewed, what they asked and when the status changed are kept in the pull request and the git history of each record file.
+Any record may carry an `extensions` object for metadata the core schema has no field for:
+
+```json
+"extensions": { "study-design": "cohort", "sample-size": 412 }
+```
+
+Keys must be lower-case kebab-case; values are not checked. Use extensions sparingly and check first whether another record already uses a key for the same thing, so keys stay consistent. A key that proves useful across many records becomes a core field in a later schema version.
+
+## Reviews and status changes (maintainers)
+
+Reviews are recorded in the record itself, in `reviews`, oldest first. Only people listed in `MAINTAINERS` may appear as reviewers; contributors do not edit `reviews` or `status`.
+
+```json
+"status": "partially-closed",
+"reviews": [
+  { "date": "2026-12-03", "reviewer": "FaGit99", "action": "approved",
+    "pull_request": "https://github.com/FaGit99/frontier-registry/pull/12" },
+  { "date": "2026-12-03", "reviewer": "FaGit99", "action": "status-change",
+    "from_status": "proposed", "to_status": "partially-closed", "note": "Answer covers abdominal surgery only." }
+]
+```
+
+| `action` | Meaning |
+|---|---|
+| `approved` | Content checked against the source and accepted |
+| `changes-requested` | Content needs correction before acceptance |
+| `status-change` | Status changed; needs `from_status` and `to_status` |
+| `comment` | Note without a decision |
+
+The automatic check enforces:
+
+- a question's `status` equals the `to_status` of its last status change, or `proposed` if there is none;
+- status changes form a chain that starts at `proposed`;
+- `closed`, `partially-closed` and `already-answered` need an approval or status change by a maintainer other than the record's contributor, and at least one answer with linked evidence;
+- review dates are in order and not before `created`.
+
+The pull request and git history remain the full record of the discussion; `reviews` is the summary that travels with the record.
+
+**Repository settings (owner):** the check cannot see who opened a pull request, so a pull request could add its author to `MAINTAINERS`. Switch on branch protection for `main` with "Require a pull request before merging", "Require review from Code Owners" (see `.github/CODEOWNERS`) and the "Validate records" status check.
+

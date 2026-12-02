@@ -175,7 +175,7 @@ def unfilled_fields(rec: dict) -> list:
 def make_draft(article: dict, sent_no: int, label: str, sentence: str, domain: str, contributor: str,
                today: str, mailto: str) -> dict:
     return {
-        "schema_version": "0.2",
+        "schema_version": "0.3",
         "id": f"q-{domain}-pmid{article['pmid']}-{sent_no}",
         "type": "question",
         "domain": [domain],

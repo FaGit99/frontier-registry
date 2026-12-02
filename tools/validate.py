@@ -13,7 +13,14 @@ Checks:
      source of truth; an answer's `evidence_ids` must list exactly the evidence records
      whose `supports` points to that answer.
   6. newly added question records start as "proposed" (only maintainers advance status)
-  7. warns on near-duplicate question texts (word overlap only; see CONTRIBUTING.md)
+  7. review history is consistent:
+       - review dates are in order and not before the record was created
+       - status changes form a chain starting at "proposed", and only questions have them
+       - a question's current status equals the last status change ("proposed" if there is none)
+       - a question that is closed, partially-closed or already-answered has at least one review
+         by someone other than its contributor, and at least one answer with linked evidence
+       - every reviewer is listed in the MAINTAINERS file
+  8. warns on near-duplicate question texts (word overlap only; see CONTRIBUTING.md)
 
 Usage:
   python tools/validate.py                        # check everything
@@ -107,6 +114,62 @@ def check_references(records: dict) -> list:
     return errors
 
 
+CLOSING_STATUSES = {"closed", "partially-closed", "already-answered"}
+
+
+def load_maintainers(base: Path) -> set | None:
+    """Usernames from base/MAINTAINERS, or None if the file does not exist."""
+    path = base / "MAINTAINERS"
+    if not path.exists():
+        return None
+    return {line.strip() for line in path.read_text().splitlines() if line.strip() and not line.startswith("#")}
+
+
+def check_reviews(records: dict, maintainers: set | None = None) -> list:
+    errors = []
+    answered_with_evidence = {rec["answers"] for _, rec in records.values()
+                              if rec.get("type") == "answer" and rec.get("evidence_ids") and isinstance(rec.get("answers"), str)}
+    for rid, (rel, rec) in records.items():
+        reviews = rec.get("reviews", [])
+        if not isinstance(reviews, list):
+            continue
+        if maintainers is not None:
+            for r in reviews:
+                if r.get("reviewer") not in maintainers:
+                    errors.append(f"{rel}: reviewer '{r.get('reviewer')}' is not listed in MAINTAINERS")
+        dates = [r.get("date", "") for r in reviews]
+        if dates != sorted(dates):
+            errors.append(f"{rel}: reviews must be in date order, oldest first")
+        created = rec.get("created", "")
+        if any(d and created and d < created for d in dates):
+            errors.append(f"{rel}: a review is dated before the record was created ({created})")
+        changes = [r for r in reviews if r.get("action") == "status-change"]
+        if rec.get("type") != "question":
+            if changes:
+                errors.append(f"{rel}: only questions have a status; remove status-change reviews")
+            continue
+        expected_from = "proposed"
+        for r in changes:
+            if r.get("from_status") != expected_from:
+                errors.append(f"{rel}: status change on {r.get('date')} starts from '{r.get('from_status')}', "
+                              f"expected '{expected_from}'")
+            expected_from = r.get("to_status")
+        status = rec.get("status")
+        current = changes[-1].get("to_status") if changes else "proposed"
+        if status != current:
+            errors.append(f"{rel}: status is '{status}' but the review history ends at '{current}'; "
+                          "status changes must be recorded in reviews")
+        if status in CLOSING_STATUSES:
+            contributor = rec.get("provenance", {}).get("contributor")
+            if not any(r.get("reviewer") != contributor and r.get("action") in ("approved", "status-change")
+                       for r in reviews):
+                errors.append(f"{rel}: status '{status}' needs an approval or status change by a reviewer "
+                              f"other than the contributor ({contributor})")
+            if rid not in answered_with_evidence:
+                errors.append(f"{rel}: status '{status}' needs at least one answer with linked evidence")
+    return errors
+
+
 def check_added(records: dict, base: Path, added: list) -> list:
     added = {Path(p).resolve() for p in added}
     return [f"{rel}: new questions must have status 'proposed'; maintainers change status after review"
@@ -131,6 +194,7 @@ def validate(base: Path = ROOT, added: list | None = None) -> tuple[list, list, 
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     records, errors = load_records(base / "records", base, validator)
     errors += check_references(records)
+    errors += check_reviews(records, load_maintainers(base))
     errors += check_added(records, base, added or [])
     return errors, find_duplicates(records), records
 

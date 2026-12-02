@@ -1,0 +1,5 @@
+# Changes to these paths need approval from a code owner (enforced once branch protection
+# "Require review from Code Owners" is switched on in the repository settings).
+/MAINTAINERS @FaGit99
+/schema/ @FaGit99
+/.github/ @FaGit99

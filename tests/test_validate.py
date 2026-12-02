@@ -73,3 +73,116 @@ def test_duplicate_warning(registry):
     write(registry, question("q-test-06", "Does treatment X reduce outcome Y in adults after surgery?"))
     _, warnings, _ = validate(registry)
     assert any("q-test-01 and q-test-06" in w for w in warnings)
+
+
+# --- schema 0.3: extensions and reviews -------------------------------------------------
+
+def review(date="2026-12-03", reviewer="maintainer", action="approved", **extra):
+    return {"date": date, "reviewer": reviewer, "action": action, **extra}
+
+
+def change(frm, to, date="2026-12-03", reviewer="maintainer"):
+    return review(date, reviewer, "status-change", from_status=frm, to_status=to)
+
+
+def test_extensions_accept_free_form_values(registry):
+    rec = question()
+    rec["extensions"] = {"study-design": "cohort", "sample-size": 412, "tags": ["a", "b"]}
+    write(registry, rec)
+    assert errors_of(registry) == []
+
+
+def test_extension_keys_must_be_kebab_case(registry):
+    rec = question()
+    rec["extensions"] = {"Study Design": "cohort"}
+    write(registry, rec)
+    assert any("extensions" in e for e in errors_of(registry))
+
+
+def test_status_change_without_review_history_is_rejected(registry):
+    write(registry, question(status="confirmed-open"))
+    assert any("review history ends at 'proposed'" in e for e in errors_of(registry))
+
+
+def test_status_matches_last_status_change(registry):
+    rec = question(status="confirmed-open")
+    rec["reviews"] = [change("proposed", "confirmed-open")]
+    write(registry, rec)
+    assert errors_of(registry) == []
+
+
+def test_status_change_chain_must_connect(registry):
+    rec = question(status="claimed")
+    rec["reviews"] = [change("proposed", "confirmed-open"), change("reviewed", "claimed", date="2026-12-04")]
+    write(registry, rec)
+    assert any("starts from 'reviewed', expected 'confirmed-open'" in e for e in errors_of(registry))
+
+
+def test_status_change_needs_from_and_to(registry):
+    rec = question()
+    rec["reviews"] = [review(action="status-change")]
+    write(registry, rec)
+    assert any("from_status" in e for e in errors_of(registry))
+
+
+def test_from_to_only_on_status_changes(registry):
+    rec = question()
+    rec["reviews"] = [review(action="comment", to_status="closed")]
+    write(registry, rec)
+    assert any("reviews/0" in e for e in errors_of(registry))
+
+
+def test_closing_needs_independent_reviewer(registry):
+    rec = question(status="partially-closed")
+    rec["reviews"] = [change("proposed", "partially-closed", reviewer="tester")]  # tester = contributor
+    write(registry, rec)
+    assert any("reviewer other than the contributor" in e for e in errors_of(registry))
+
+
+def test_closing_with_independent_reviewer_and_evidence_passes(registry):
+    rec = question(status="partially-closed")
+    rec["reviews"] = [review(action="approved", reviewer="maintainer"),
+                      change("proposed", "partially-closed", date="2026-12-04", reviewer="maintainer")]
+    write(registry, rec)
+    assert errors_of(registry) == []
+
+
+def test_closing_needs_answer_with_evidence(registry):
+    rec = question("q-test-07", "Does policy P lower rate M in clinics?", status="closed")
+    rec["reviews"] = [change("proposed", "closed", reviewer="maintainer")]
+    write(registry, rec)
+    assert any("needs at least one answer with linked evidence" in e for e in errors_of(registry))
+
+
+def test_reviews_in_date_order_and_after_creation(registry):
+    rec = question()
+    rec["reviews"] = [review(date="2026-12-05"), review(date="2026-12-04", action="comment")]
+    write(registry, rec)
+    assert any("date order" in e for e in errors_of(registry))
+    rec["reviews"] = [review(date="2026-11-01")]
+    write(registry, rec)
+    assert any("before the record was created" in e for e in errors_of(registry))
+
+
+def test_status_changes_only_on_questions(registry):
+    rec = evidence()
+    rec["reviews"] = [change("proposed", "closed")]
+    write(registry, rec)
+    assert any("only questions have a status" in e for e in errors_of(registry))
+
+
+def test_pull_request_link_format(registry):
+    rec = question()
+    rec["reviews"] = [review(pull_request="https://github.com/FaGit99/frontier-registry/pull/12")]
+    write(registry, rec)
+    assert errors_of(registry) == []
+    rec["reviews"] = [review(pull_request="PR 12")]
+    write(registry, rec)
+    assert any("pull_request" in e for e in errors_of(registry))
+
+
+def test_reviewer_must_be_a_maintainer(registry):
+    rec = question()
+    rec["reviews"] = [review(reviewer="stranger")]
+    write(registry, rec)
+    assert any("'stranger' is not listed in MAINTAINERS" in e for e in errors_of(registry))
