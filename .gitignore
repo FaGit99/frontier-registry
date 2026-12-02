@@ -3,3 +3,5 @@ register.csv
 __pycache__/
 *.pyc
 .venv/
+register_links.csv
+.pytest_cache/

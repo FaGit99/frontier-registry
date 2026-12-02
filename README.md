@@ -14,7 +14,8 @@ records/questions/   one JSON file per open question     (id starts with q-, wit
 records/answers/     one JSON file per proposed answer   (id starts with a-, points to a question)
 records/evidence/    one JSON file per piece of evidence (id starts with e-, points to an answer or question)
 schema/              record.schema.json: the format every record must follow
-tools/               validate.py, frontier_crawler.py, build_register.py
+tools/               validate.py, frontier_crawler.py, build_register.py, openalex.py
+tests/               pytest suite (runs on every pull request)
 ```
 
 1. **Contribute** records as files in a pull request (see [CONTRIBUTING.md](CONTRIBUTING.md)).
@@ -66,7 +67,8 @@ Levels 1 to 3 use the [OpenAlex](https://openalex.org) classification (4 domains
 ```bash
 pip install -r requirements.txt
 python tools/validate.py          # check all records
-python tools/build_register.py    # write register.csv (one row per question)
+python tools/build_register.py    # write register.csv (one row per question) and register_links.csv (one row per link)
+pip install -r requirements-dev.txt && python -m pytest tests   # unit tests
 ```
 
 ## Status of this repository

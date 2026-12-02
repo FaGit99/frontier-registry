@@ -59,3 +59,24 @@ For `ai-assisted` and `automated`, `tool` is required and `model` is expected. T
 ## Review
 
 Maintainers check that each record matches its source, that statements are not copied, and that the question is not a duplicate. Only maintainers change `status`.
+
+## Links between records
+
+`supports` on an evidence record is the single source of truth. An answer's `evidence_ids` must list exactly the evidence records whose `supports` points to that answer; the automatic check rejects any mismatch in either direction. Evidence that bears on a question without backing a specific answer points `supports` at the question.
+
+## Duplicates
+
+The automatic check warns when two questions share most of their words (word overlap of 0.85 or more). It does not detect the same question phrased in different words. Before submitting, search `records/questions/` for the key terms of your question. If an existing question asks the same thing:
+
+- same question, same scope: do not add a new one; add your source as evidence or note it in a dispute or claim issue;
+- narrower or broader scope (another population, setting or disease): add it as a new question and name the related question ID in `notes`.
+
+Maintainers merge duplicates that slip through by keeping the older ID and recording the merged ID in its `notes`.
+
+## When to set `assigned_by: "contributor"`
+
+Levels 1 to 3 of a question's context come from OpenAlex, which assigns topics with a model. Keep `assigned_by: "openalex"` only if you checked the area and left it unchanged. If you change `domain`, `field` or `subfield`, set `assigned_by: "contributor"` and give the reason in `notes` (for example the paper's arXiv primary category, or what the paper actually covers). Use OpenAlex's own subfield names, which you can look up at `https://api.openalex.org/subfields?search=<word>`.
+
+## Review history
+
+Schema 0.2 has no review fields. Until it does, the review record is the pull request: who reviewed, what they asked and when the status changed are kept in the pull request and the git history of each record file.

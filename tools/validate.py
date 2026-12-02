@@ -5,13 +5,19 @@ Checks:
   1. every file matches schema/record.schema.json
   2. file name == <id>.json and the file sits in the folder for its type
   3. ids are unique
-  4. references resolve (answers -> question, supports -> question/answer, evidence_ids -> evidence)
-  5. newly added question records start as "proposed" (only maintainers advance status)
-  6. warns on near-duplicate question texts
+  4. references resolve to a record of the right type:
+       answers      -> question
+       supports     -> question or answer
+       evidence_ids -> evidence
+  5. evidence links are consistent. `supports` on the evidence record is the single
+     source of truth; an answer's `evidence_ids` must list exactly the evidence records
+     whose `supports` points to that answer.
+  6. newly added question records start as "proposed" (only maintainers advance status)
+  7. warns on near-duplicate question texts (word overlap only; see CONTRIBUTING.md)
 
 Usage:
-  python tools/validate.py                      # check everything
-  python tools/validate.py --added a.json b.json  # also enforce rule 5 on these files
+  python tools/validate.py                        # check everything
+  python tools/validate.py --added a.json b.json  # also enforce rule 6 on these files
 Exit code 0 = OK, 1 = errors.
 """
 import argparse
@@ -23,31 +29,25 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parent.parent
-SCHEMA = ROOT / "schema" / "record.schema.json"
-RECORDS = ROOT / "records"
 FOLDER_FOR_TYPE = {"question": "questions", "answer": "answers", "evidence": "evidence"}
 DUPLICATE_THRESHOLD = 0.85
+STOPWORDS = {"the", "a", "an", "of", "in", "for", "and", "to", "or", "does", "do", "is", "are", "how",
+             "can", "what", "which", "by", "on", "with", "at", "from", "be", "it", "its", "their"}
 
 
 def tokens(text: str) -> set:
-    return set(re.findall(r"[a-z0-9]+", text.lower())) - {"the", "a", "an", "of", "in", "for", "and", "to", "or", "does", "do", "is", "are", "how", "can", "what", "which"}
+    return set(re.findall(r"[a-z0-9]+", text.lower())) - STOPWORDS
 
 
 def jaccard(a: set, b: set) -> float:
     return len(a & b) / len(a | b) if a and b else 0.0
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--added", nargs="*", default=[], help="files added in this pull request")
-    args = ap.parse_args()
-
-    validator = Draft202012Validator(json.loads(SCHEMA.read_text()), format_checker=FormatChecker())
-    errors, warnings = [], []
-    records = {}
-
-    for path in sorted(RECORDS.rglob("*.json")):
-        rel = path.relative_to(ROOT)
+def load_records(records_dir: Path, base: Path, validator) -> tuple[dict, list]:
+    """Return ({id: (relative_path, record)}, errors) for every JSON file under records_dir."""
+    errors, records = [], {}
+    for path in sorted(records_dir.rglob("*.json")):
+        rel = path.relative_to(base)
         try:
             rec = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
@@ -68,33 +68,78 @@ def main() -> int:
             errors.append(f"{rel}: duplicate id {rid} (also in {records[rid][0]})")
         else:
             records[rid] = (rel, rec)
+    return records, errors
 
-    # references
+
+def check_references(records: dict) -> list:
+    errors = []
+
+    def type_of(rid):
+        return records[rid][1].get("type") if rid in records else None
+
     for rid, (rel, rec) in records.items():
         target = rec.get("answers")
-        if target and (target not in records or records[target][1].get("type") != "question"):
-            errors.append(f"{rel}: 'answers' points to unknown question {target}")
+        if target is not None and type_of(target) != "question":
+            errors.append(f"{rel}: 'answers' must point to an existing question, got {target}")
         target = rec.get("supports")
-        if target and target not in records:
-            errors.append(f"{rel}: 'supports' points to unknown record {target}")
+        if target is not None and type_of(target) not in ("question", "answer"):
+            errors.append(f"{rel}: 'supports' must point to an existing question or answer, got {target}")
         for eid in rec.get("evidence_ids", []):
-            if eid not in records or records[eid][1].get("type") != "evidence":
-                errors.append(f"{rel}: evidence_ids contains unknown evidence {eid}")
+            if type_of(eid) != "evidence":
+                errors.append(f"{rel}: evidence_ids contains {eid}, which is not an existing evidence record")
 
-    # new questions must start as proposed
-    added = {Path(p).resolve() for p in args.added}
+    # consistency: supports (truth) <-> evidence_ids (must mirror it)
+    supporting = {}
+    for rid, (_, rec) in records.items():
+        if rec.get("type") == "evidence" and isinstance(rec.get("supports"), str):
+            supporting.setdefault(rec["supports"], set()).add(rid)
     for rid, (rel, rec) in records.items():
-        if (ROOT / rel).resolve() in added and rec.get("type") == "question" and rec.get("status") != "proposed":
-            errors.append(f"{rel}: new questions must have status 'proposed'; maintainers change status after review")
+        if rec.get("type") != "answer":
+            continue
+        listed = set(rec.get("evidence_ids", []))
+        actual = supporting.get(rid, set())
+        for eid in sorted(listed - actual):
+            if type_of(eid) == "evidence":
+                errors.append(f"{rel}: evidence_ids lists {eid}, but {eid} supports "
+                              f"{records[eid][1].get('supports')}, not {rid}")
+        for eid in sorted(actual - listed):
+            errors.append(f"{rel}: {eid} supports {rid} but is missing from its evidence_ids")
+    return errors
 
-    # near duplicates
+
+def check_added(records: dict, base: Path, added: list) -> list:
+    added = {Path(p).resolve() for p in added}
+    return [f"{rel}: new questions must have status 'proposed'; maintainers change status after review"
+            for rel, rec in records.values()
+            if (base / rel).resolve() in added and rec.get("type") == "question" and rec.get("status") != "proposed"]
+
+
+def find_duplicates(records: dict) -> list:
     qs = [(rid, tokens(rec.get("question", ""))) for rid, (_, rec) in records.items() if rec.get("type") == "question"]
+    out = []
     for i in range(len(qs)):
         for j in range(i + 1, len(qs)):
             score = jaccard(qs[i][1], qs[j][1])
             if score >= DUPLICATE_THRESHOLD:
-                warnings.append(f"possible duplicate questions: {qs[i][0]} and {qs[j][0]} (similarity {score:.2f})")
+                out.append(f"possible duplicate questions: {qs[i][0]} and {qs[j][0]} (word overlap {score:.2f})")
+    return out
 
+
+def validate(base: Path = ROOT, added: list | None = None) -> tuple[list, list, dict]:
+    """Validate the records under base/records. Returns (errors, warnings, records)."""
+    schema = json.loads((base / "schema" / "record.schema.json").read_text())
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    records, errors = load_records(base / "records", base, validator)
+    errors += check_references(records)
+    errors += check_added(records, base, added or [])
+    return errors, find_duplicates(records), records
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--added", nargs="*", default=[], help="files added in this pull request")
+    args = ap.parse_args()
+    errors, warnings, records = validate(ROOT, args.added)
     for w in warnings:
         print(f"WARNING: {w}")
     for e in errors:

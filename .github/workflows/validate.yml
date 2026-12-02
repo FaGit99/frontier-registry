@@ -2,7 +2,7 @@ name: Validate records
 
 on:
   pull_request:
-    paths: ["records/**", "schema/**", "tools/**"]
+    paths: ["records/**", "schema/**", "tools/**", "tests/**"]
   push:
     branches: [main]
 
@@ -19,7 +19,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest -q tests
       - name: List record files added in this pull request
         id: added
         if: github.event_name == 'pull_request'
@@ -28,9 +30,11 @@ jobs:
           echo "files=$files" >> "$GITHUB_OUTPUT"
       - name: Validate
         run: python tools/validate.py --added ${{ steps.added.outputs.files }}
-      - name: Build register view
+      - name: Build register views
         run: python tools/build_register.py
       - uses: actions/upload-artifact@v4
         with:
           name: register
-          path: register.csv
+          path: |
+            register.csv
+            register_links.csv

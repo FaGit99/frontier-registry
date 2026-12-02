@@ -19,6 +19,9 @@ import time
 import requests
 
 API = "https://api.openalex.org/works/"
+DEFAULT_MAILTO = "frontier-registry@users.noreply.github.com"
+MIN_INTERVAL = 0.2  # seconds between calls from this process (shared by all callers)
+_last_call = 0.0
 SELECT = "id,title,publication_year,primary_topic,topics,primary_location"
 LICENCE_MAP = {
     "cc0": "CC0", "public-domain": "public-domain", "cc-by": "CC-BY", "cc-by-sa": "CC-BY-SA",
@@ -39,16 +42,26 @@ def openalex_key(identifier: str) -> str:
     raise ValueError(f"OpenAlex lookup not supported for {identifier}")
 
 
-def fetch(identifier: str, mailto: str = "frontier-registry@users.noreply.github.com") -> dict:
-    time.sleep(0.2)  # stay well below OpenAlex's rate limits
+def _wait() -> None:
+    """One limiter for every OpenAlex call in this process."""
+    global _last_call
+    delay = _last_call + MIN_INTERVAL - time.monotonic()
+    if delay > 0:
+        time.sleep(delay)
+    _last_call = time.monotonic()
+
+
+def fetch(identifier: str, mailto: str = DEFAULT_MAILTO) -> dict:
+    """mailto identifies the caller to OpenAlex; pass the contributor's address where known."""
+    _wait()
     r = requests.get(API + openalex_key(identifier), params={"select": SELECT, "mailto": mailto}, timeout=60)
     r.raise_for_status()
     return r.json()
 
 
-def context_from_openalex(identifier: str, retrieved: str | None = None) -> dict:
+def context_from_openalex(identifier: str, retrieved: str | None = None, mailto: str = DEFAULT_MAILTO) -> dict:
     """Return the area, related_areas and document parts of a question's context."""
-    w = fetch(identifier)
+    w = fetch(identifier, mailto=mailto)
     pt = w.get("primary_topic")
     if not pt:
         raise ValueError(f"OpenAlex has no topic for {identifier}; fill area by hand")

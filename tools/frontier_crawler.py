@@ -55,7 +55,11 @@ GAP_CUES = [
     r"no consensus",
 ]
 GAP_RE = re.compile("|".join(GAP_CUES), re.IGNORECASE)
-SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
+# Abbreviations after which a full stop does not end a sentence (compared case-insensitively).
+ABBREVIATIONS = {"e.g", "i.e", "et al", "al", "fig", "figs", "eq", "eqs", "ref", "refs", "vs", "approx", "ca",
+                 "cf", "p", "pp", "no", "nos", "vol", "dr", "prof", "inc", "ltd", "resp", "sp", "spp", "etc"}
+# Candidate boundary: . ! or ? then whitespace, then an upper-case letter, a digit or an opening bracket/quote.
+BOUNDARY = re.compile(r"[.!?]\s+(?=[A-Z0-9(\[\"'])")
 
 
 class RateLimiter:
@@ -78,44 +82,98 @@ def eutils_get(endpoint: str, params: dict, limiter: RateLimiter, common: dict) 
     return resp
 
 
-def find_gap_sentences(abstract: str) -> list:
-    """Return (sentence_number, sentence) pairs that contain a gap cue. Numbers start at 1."""
-    sentences = SENT_SPLIT.split(" ".join(abstract.split()))
-    return [(i, s) for i, s in enumerate(sentences, 1) if GAP_RE.search(s)]
+def split_sentences(text: str) -> list:
+    """Split text into sentences without breaking after common abbreviations or initials.
+
+    Rule-based on purpose (no NLP dependency). Known limits: a sentence that starts with a
+    lower-case letter is not split off, and a name initial ("J. Smith") is treated as a sentence
+    end, because in abstracts a sentence ending in a single letter ("drug A.") is more common.
+    """
+    text = " ".join(text.split())
+    out, start = [], 0
+    for m in BOUNDARY.finditer(text):
+        before = text[start:m.start() + 1]
+        last = before.rsplit(" ", 1)[-1].rstrip(".!?").lstrip("([{\"'").lower()
+        if text[m.start()] == "." and (last in ABBREVIATIONS or before.lower().endswith(" et al.")):
+            continue
+        out.append(text[start:m.start() + 1].strip())
+        start = m.end()
+    tail = text[start:].strip()
+    if tail:
+        out.append(tail)
+    return out
+
+
+def find_gap_sentences(sections: list) -> list:
+    """sections: [(label, text), ...] in abstract order. Returns (sentence_number, label, sentence)
+    for sentences with a gap cue; numbering runs across the whole abstract and starts at 1."""
+    hits, n = [], 0
+    for label, text in sections:
+        for sentence in split_sentences(text):
+            n += 1
+            if GAP_RE.search(sentence):
+                hits.append((n, label, sentence))
+    return hits
 
 
 def parse_articles(xml_text: str) -> list:
-    """Return dicts with pmid, title, abstract from a PubMed efetch XML response."""
+    """Return dicts with pmid, title and abstract sections [(label, text)] from PubMed efetch XML.
+    Structured abstracts keep their section labels (e.g. CONCLUSIONS); unlabelled text gets label ''."""
     out = []
     root = ET.fromstring(xml_text)
     for art in root.iter("PubmedArticle"):
         pmid = art.findtext(".//MedlineCitation/PMID")
-        title = "".join(art.find(".//ArticleTitle").itertext()) if art.find(".//ArticleTitle") is not None else ""
-        parts = ["".join(a.itertext()) for a in art.findall(".//Abstract/AbstractText")]
-        if pmid and parts:
-            out.append({"pmid": pmid, "title": title.strip(), "abstract": " ".join(parts)})
+        title_el = art.find(".//ArticleTitle")
+        title = "".join(title_el.itertext()) if title_el is not None else ""
+        sections = [((a.get("Label") or "").strip(), "".join(a.itertext()))
+                    for a in art.findall(".//Abstract/AbstractText")]
+        sections = [(lab, txt) for lab, txt in sections if txt.strip()]
+        if pmid and sections:
+            out.append({"pmid": pmid, "title": title.strip(), "sections": sections})
     return out
 
 
-def draft_context(article: dict, sent_no: int, today: str) -> dict:
-    """Levels 1-3 from OpenAlex, level 4 from the match; the abstract is left for the contributor."""
+def section_location(sent_no: int, label: str) -> str:
+    return f"Abstract, {label} section, sentence {sent_no}" if label else f"Abstract, sentence {sent_no}"
+
+
+def draft_context(article: dict, sent_no: int, label: str, today: str, mailto: str) -> dict:
+    """Levels 1-3 from OpenAlex, level 4 from the match; the abstract is left for the contributor.
+    If OpenAlex fails, area and year are left empty on purpose: promote refuses until they are filled."""
     ident = f"PMID:{article['pmid']}"
     try:
-        ctx = context_from_openalex(ident, today)
+        ctx = context_from_openalex(ident, today, mailto=mailto)
     except Exception as exc:  # OpenAlex unreachable or no topic: contributor fills area by hand
-        print(f"  OpenAlex lookup failed for {ident} ({exc}); fill context.area by hand")
+        print(f"  OpenAlex lookup failed for {ident} ({exc}); fill context.area and document.year by hand")
         ctx = {
             "area": {"domain": "", "field": "", "subfield": "", "assigned_by": "contributor"},
             "related_areas": [],
             "document": {"identifier": ident, "title": article["title"], "year": 0,
                          "licence": "pointer-only", "retrieved": today},
         }
-    ctx["section"] = f"Abstract, sentence {sent_no}"
+    ctx["section"] = section_location(sent_no, label)
     ctx["abstract"] = ""
     return ctx
 
 
-def make_draft(article: dict, sent_no: int, sentence: str, domain: str, contributor: str, today: str) -> dict:
+def unfilled_fields(rec: dict) -> list:
+    """Fields a contributor must fill before a draft can be promoted."""
+    missing = [k for k in ("question", "statement") if not str(rec.get(k, "")).strip()]
+    ctx = rec.get("context", {})
+    if not str(ctx.get("abstract", "")).strip():
+        missing.append("context.abstract")
+    for k in ("domain", "field", "subfield"):
+        if not str(ctx.get("area", {}).get(k, "")).strip():
+            missing.append(f"context.area.{k}")
+    if not ctx.get("related_areas"):
+        missing.append("context.related_areas")
+    if not ctx.get("document", {}).get("year"):
+        missing.append("context.document.year")
+    return missing
+
+
+def make_draft(article: dict, sent_no: int, label: str, sentence: str, domain: str, contributor: str,
+               today: str, mailto: str) -> dict:
     return {
         "schema_version": "0.2",
         "id": f"q-{domain}-pmid{article['pmid']}-{sent_no}",
@@ -124,7 +182,7 @@ def make_draft(article: dict, sent_no: int, sentence: str, domain: str, contribu
         "question": "",
         "tier": 0,
         "status": "proposed",
-        "context": draft_context(article, sent_no, today),
+        "context": draft_context(article, sent_no, label, today, mailto),
         "statement": "",
         "provenance": {"method": "automated", "contributor": contributor, "tool": TOOL_NAME},
         "created": today,
@@ -158,8 +216,8 @@ def cmd_crawl(args) -> int:
         xml_text = eutils_get("efetch.fcgi", {"db": "pubmed", "id": ",".join(batch), "rettype": "abstract",
                                                "retmode": "xml"}, limiter, common).text
         for art in parse_articles(xml_text):
-            for sent_no, sentence in find_gap_sentences(art["abstract"]):
-                draft = make_draft(art, sent_no, sentence, args.domain, args.contributor, today)
+            for sent_no, label, sentence in find_gap_sentences(art["sections"]):
+                draft = make_draft(art, sent_no, label, sentence, args.domain, args.contributor, today, args.email)
                 path = DRAFTS / f"{draft['id']}.json"
                 if draft["id"] in existing or path.exists():
                     continue
@@ -176,11 +234,10 @@ def cmd_promote(args) -> int:
     rec["provenance"]["method"] = args.method
     if args.model:
         rec["provenance"]["model"] = args.model
-    missing = [k for k in ("question", "statement") if not rec.get(k, "").strip()]
-    if not rec.get("context", {}).get("abstract", "").strip():
-        missing.append("context.abstract")
+    missing = unfilled_fields(rec)
     if missing:
-        print(f"Not promoted: fill in {', '.join(missing)} first (in your own words).")
+        print(f"Not promoted: fill in {', '.join(missing)} first. Write question, statement and "
+              "context.abstract in your own words; take area and year from the source.")
         return 1
     dest = ROOT / "records" / "questions" / f"{rec['id']}.json"
     dest.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -204,7 +261,7 @@ def main() -> int:
     c.add_argument("--domain", required=True, help="domain short code, e.g. anaes")
     c.add_argument("--max", type=int, default=50, help="maximum PubMed records to scan")
     c.add_argument("--contributor", required=True, help="your GitHub username")
-    c.add_argument("--email", required=True, help="contact email sent to NCBI (their guideline)")
+    c.add_argument("--email", required=True, help="contact email sent to NCBI and OpenAlex (their guidelines)")
     c.add_argument("--api-key", help="NCBI API key (or set NCBI_API_KEY)")
     c.set_defaults(func=cmd_crawl)
     p = sub.add_parser("promote", help="finalise a draft into records/questions/")
