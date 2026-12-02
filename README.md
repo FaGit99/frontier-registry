@@ -1,6 +1,6 @@
 # Frontier Registry
 
-An open register of **unanswered research questions**, the **answers** proposed for them, and the **evidence** behind those answers. Anyone can contribute, by hand or with a crawler. Every record has a fixed format, names its source, and says whether a person or a machine produced it.
+An open register of **unanswered research questions**, the **answers** proposed for them, and the **evidence** behind those answers. Anyone can contribute: by hand, with a crawler, or by asking an AI to read a paper and propose its open questions. Every record has a fixed format, names its source, and says whether a person or a machine produced it.
 
 Pilot domains:
 - **Anaesthesia and perioperative care**: 34 seed questions from three published research-priority lists and recent ML literature.
@@ -14,16 +14,24 @@ records/questions/   one JSON file per open question     (id starts with q-, wit
 records/answers/     one JSON file per proposed answer   (id starts with a-, points to a question)
 records/evidence/    one JSON file per piece of evidence (id starts with e-, points to an answer or question)
 schema/              record.schema.json: the format every record must follow
-tools/               validate.py, frontier_crawler.py, build_register.py, openalex.py
+tools/               validate.py, ai_extract.py (+ ai_prompt.md, ai_issue_submit.py), frontier_crawler.py,
+                     build_register.py, openalex.py
+AGENTS.md            instructions that AI agents follow in this repository
 tests/               pytest suite (runs on every pull request)
 ```
 
-1. **Contribute** records as files in a pull request (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+1. **Contribute** records as files in a pull request (see [CONTRIBUTING.md](CONTRIBUTING.md)), or let an AI do it: point your own AI agent at this repository and a paper ([AGENTS.md](AGENTS.md)), or use the *Submit a paper* issue form.
 2. **Automatic checks** run on every pull request: format, required fields, licence field, working references between records, duplicates.
 3. **Human review**: a maintainer checks content against the source and merges.
 4. **Status** of a question is changed only by maintainers, after review. New questions always start as `proposed`.
 
-Issues are for people: claiming a question, disputing a record. Records themselves are never submitted as issues.
+Issues are for people: claiming a question, disputing a record, submitting a paper through the form. Records themselves are always files in a pull request.
+
+## AI-generated questions
+
+`tools/ai_extract.py` lets any AI read a paper and propose the open questions the paper itself raises. Before a candidate becomes a record, the tool checks that it is anchored in the paper's text, written in its own words (no 8 consecutive words shared with the paper), in the right format, and not a duplicate. The records carry `provenance.method: "automated"` and stay **unverified** until a person checks them against the source and adds a `verifications` entry. `register.csv` has a `verified` column, so users can filter them out. An unverified question cannot be advanced beyond `proposed`.
+
+Example: the three `q-anaes-pmid41536646-ai*` questions were produced this way (route A, see CONTRIBUTING.md) from an open-access cohort-study protocol, and are still unverified.
 
 ## Five levels of context for every question
 
@@ -60,7 +68,7 @@ Every status change is recorded in the record's `reviews` list by a maintainer l
 
 ## Rules
 
-- A question closes only with linked evidence and at least one independent human reviewer. AI never closes a question on its own.
+- A question closes only with linked evidence and at least one independent human reviewer. AI never closes a question on its own, and an AI-generated question must be verified by a person before its status can change.
 - `statement` fields are always in the contributor's own words. Copied text from sources is not accepted.
 - Only crawl sources whose terms allow it (see CONTRIBUTING.md).
 
@@ -75,7 +83,7 @@ pip install -r requirements-dev.txt && python -m pytest tests   # unit tests
 
 ## Status of this repository
 
-Pilot, schema version 0.3. The format will change as we learn; changes go through pull requests.
+Pilot, schema version 0.4. The format will change as we learn; changes go through pull requests.
 
 ## Licence: free for any purpose, by anyone
 

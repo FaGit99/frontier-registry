@@ -186,3 +186,56 @@ def test_reviewer_must_be_a_maintainer(registry):
     rec["reviews"] = [review(reviewer="stranger")]
     write(registry, rec)
     assert any("'stranger' is not listed in MAINTAINERS" in e for e in errors_of(registry))
+
+
+# --- schema 0.4: verifications --------------------------------------------------------------
+
+AUTO = {"method": "automated", "contributor": "tester", "tool": "frontier-ai-extract 0.1", "model": "test-model"}
+
+
+def test_automated_question_without_verification_is_valid_while_proposed(registry):
+    rec = question("q-test-20", "Does sleep loss change wound healing after surgery?")
+    rec["provenance"] = AUTO
+    write(registry, rec)
+    assert errors_of(registry) == []
+
+
+def test_automated_question_cannot_leave_proposed_unverified(registry):
+    rec = question("q-test-21", "Does sleep loss change wound healing after surgery?", status="confirmed-open")
+    rec["provenance"] = AUTO
+    rec["reviews"] = [{"date": "2026-12-02", "reviewer": "maintainer", "action": "status-change",
+                       "from_status": "proposed", "to_status": "confirmed-open"}]
+    write(registry, rec)
+    assert any("no person has verified it" in e for e in errors_of(registry))
+    rec["verifications"] = [{"date": "2026-12-02", "by": "someone", "result": "confirmed"}]
+    write(registry, rec)
+    assert errors_of(registry) == []
+
+
+def test_rejected_verification_warns(registry):
+    rec = question("q-test-22", "Does sleep loss change wound healing after surgery?")
+    rec["provenance"] = AUTO
+    rec["verifications"] = [{"date": "2026-12-02", "by": "someone", "result": "rejected", "note": "not in paper"}]
+    write(registry, rec)
+    errors, warnings, _ = validate(registry)
+    assert errors == []
+    assert any("rejected" in w for w in warnings)
+
+
+def test_verifications_out_of_order(registry):
+    rec = question("q-test-23", "Does sleep loss change wound healing after surgery?")
+    rec["provenance"] = AUTO
+    rec["verifications"] = [{"date": "2026-12-05", "by": "a", "result": "confirmed"},
+                            {"date": "2026-12-03", "by": "b", "result": "confirmed"}]
+    write(registry, rec)
+    assert any("date order" in e for e in errors_of(registry))
+
+
+def test_is_verified():
+    from validate import is_verified
+    assert is_verified({"provenance": {"method": "human"}})
+    assert not is_verified({"provenance": {"method": "automated"}})
+    assert is_verified({"provenance": {"method": "automated"},
+                        "verifications": [{"result": "corrected"}]})
+    assert not is_verified({"provenance": {"method": "automated"},
+                            "verifications": [{"result": "confirmed"}, {"result": "rejected"}]})

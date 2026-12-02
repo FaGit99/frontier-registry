@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.4",
+  "id": "q-anaes-pmid41536646-ai2",
+  "type": "question",
+  "domain": [
+    "anaes"
+  ],
+  "question": "Do EEG-based delirium prediction models built at a single academic centre hold up in larger multi-centre surgical cohorts?",
+  "tier": 2,
+  "status": "proposed",
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Critical Care and Intensive Care Medicine",
+      "assigned_by": "openalex"
+    },
+    "related_areas": [
+      "Intensive Care Unit Cognitive Disorders",
+      "Anesthesia and Sedative Agents",
+      "Anesthesia and Neurotoxicity Research"
+    ],
+    "document": {
+      "identifier": "PMID:41536646",
+      "title": "Point-of-care electroencephalography for prediction of postoperative delirium in older adults undergoing elective surgery: protocol for a prospective cohort study",
+      "year": 2025,
+      "licence": "CC-BY",
+      "openalex_id": "W4417347366",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Discussion, limitations and future work",
+    "abstract": "Prediction models for postoperative delirium often perform worse outside the hospitals where they were developed. The authors of this protocol list a modest sample, delirium incidence of roughly 17 to 24 percent, a subjective reference test (4AT), possible missing data and recruitment at one academic institution as threats to generalisability. They state that external validation across diverse surgical populations and institutions is needed before a point-of-care EEG model could be relied on. How well such models transfer remains unknown."
+  },
+  "statement": "The protocol's authors note that earlier EEG delirium predictors generalised poorly, and that their own two-hospital, 150-patient design may not transfer to other settings; they call for external validation in larger multi-centre cohorts.",
+  "provenance": {
+    "method": "automated",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), route-1 test",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "extensions": {
+    "ai-confidence": "high",
+    "ai-source-text": "pmc-oa-full-text"
+  },
+  "notes": "AI-generated, not yet verified by a person. To verify: open the source, check the question and texts, and add an entry to 'verifications' (see CONTRIBUTING.md)."
+}

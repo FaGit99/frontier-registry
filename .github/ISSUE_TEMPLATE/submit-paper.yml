@@ -1,0 +1,52 @@
+name: Submit a paper (AI finds its open questions)
+description: Give a paper's identifier. An AI reads it, writes the open questions it raises as records, and opens a pull request for you.
+title: "[paper] "
+labels: ["ai-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An AI model reads the paper (open-access full text if available, otherwise the abstract), extracts
+        the research questions **the paper itself says are still open**, checks them automatically and opens a
+        pull request. You will get the link here in a few minutes.
+
+        The resulting records are marked **AI-generated and unverified** until a person checks them against the
+        paper. You can do that yourself afterwards (see CONTRIBUTING.md, "Verify a record").
+  - type: input
+    id: identifier
+    attributes:
+      label: Paper identifier
+      description: "One of: PMID:12345678, PMCID:PMC1234567, DOI:10.xxxx/…, arXiv:2512.23455, or a doi.org / arxiv.org / pubmed link."
+      placeholder: "PMID:39322472"
+    validations:
+      required: true
+  - type: input
+    id: domain
+    attributes:
+      label: Domain short code
+      description: "Lower-case code used in record IDs, e.g. anaes, derm, phys. Use an existing one if it fits."
+      placeholder: "anaes"
+    validations:
+      required: true
+  - type: dropdown
+    id: max
+    attributes:
+      label: Maximum number of questions
+      options: ["5", "3", "1", "10"]
+      default: 0
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: I release the resulting records into the public domain under CC0 1.0.
+          required: true
+        - label: I understand the records are AI-generated and stay marked unverified until a person checks them.
+          required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes for the reviewer (optional)
+      description: Not sent to the AI.

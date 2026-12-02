@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.4",
+  "id": "q-anaes-pmid41536646-ai1",
+  "type": "question",
+  "domain": [
+    "anaes"
+  ],
+  "question": "Can a rapidly applied, limited-channel point-of-care EEG predict postoperative delirium in older adults having elective non-cranial surgery?",
+  "tier": 3,
+  "status": "proposed",
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Critical Care and Intensive Care Medicine",
+      "assigned_by": "openalex"
+    },
+    "related_areas": [
+      "Intensive Care Unit Cognitive Disorders",
+      "Anesthesia and Sedative Agents",
+      "Anesthesia and Neurotoxicity Research"
+    ],
+    "document": {
+      "identifier": "PMID:41536646",
+      "title": "Point-of-care electroencephalography for prediction of postoperative delirium in older adults undergoing elective surgery: protocol for a prospective cohort study",
+      "year": 2025,
+      "licence": "CC-BY",
+      "openalex_id": "W4417347366",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Abstract; Discussion; Conclusions",
+    "abstract": "Postoperative delirium is common in older surgical patients and linked to higher mortality and cost, yet bedside screening tools are subjective and conventional EEG takes 30 to 60 minutes to set up. Portable EEG devices can be fitted in one to two minutes. This protocol plans a 150-patient prospective cohort at two hospitals, combining perioperative EEG features with baseline cognition to build a prediction model. Whether such a quick, few-channel recording is accurate enough to flag high-risk patients before symptoms appear is the open question the study is designed to answer."
+  },
+  "statement": "A 2025 cohort-study protocol sets out to test whether a portable EEG system, applied in minutes, can forecast postoperative delirium in patients aged 60 and over; the authors state that accuracy and clinical feasibility are still unproven.",
+  "provenance": {
+    "method": "automated",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), route-1 test",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "extensions": {
+    "ai-confidence": "high",
+    "ai-source-text": "pmc-oa-full-text"
+  },
+  "notes": "AI-generated, not yet verified by a person. To verify: open the source, check the question and texts, and add an entry to 'verifications' (see CONTRIBUTING.md)."
+}
