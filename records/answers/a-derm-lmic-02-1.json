@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.2",
+  "id": "a-derm-lmic-02-1",
+  "type": "answer",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "clinical-validation"
+  ],
+  "answers": "q-derm-lmic-02",
+  "verdict": "partially-answers",
+  "scope": "One tool (WHO Skin NTDs app), one disease (leprosy), 423 archived images from Brazil; external but retrospective, not prospective, no other conditions.",
+  "evidence_ids": [
+    "e-derm-whontd-leprosy-2026"
+  ],
+  "statement": "An independent external evaluation found the WHO Skin NTDs app suggested leprosy among its top five in about 85% of confirmed cases, lower for reactional or atypical lesions.",
+  "source": {
+    "identifier": "PMID:42006576",
+    "licence": "CC-BY-NC-ND",
+    "location": "Abstract",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "A prospective diagnostic-accuracy study of the same app in Senegal is registered (DRKS00034297; protocol PMID 40971863). No results were found in PubMed on 2026-12-02."
+}

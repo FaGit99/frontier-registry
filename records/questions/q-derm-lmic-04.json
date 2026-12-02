@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.2",
+  "id": "q-derm-lmic-04",
+  "type": "question",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "human-ai-collaboration"
+  ],
+  "question": "Does AI decision support improve the diagnostic accuracy of non-specialist frontline health workers for skin disease in LMICs?",
+  "tier": 3,
+  "status": "proposed",
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Dermatology",
+      "assigned_by": "contributor"
+    },
+    "related_areas": [
+      "Cutaneous Melanoma Detection and Management",
+      "Artificial Intelligence in Healthcare and Education",
+      "AI in cancer detection"
+    ],
+    "document": {
+      "identifier": "PMID:41023774",
+      "title": "Diagnostic performance of artificial intelligence for dermatological conditions: a systematic review focused on low- and middle-income countries to address resource constraints and improve access to specialist care",
+      "year": 2025,
+      "licence": "CC-BY-NC-ND",
+      "openalex_id": "W4414610376",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Discussion, 'Human-AI collaboration and clinical integration'",
+    "abstract": "In low- and middle-income countries, non-specialist health workers often make the first assessment of skin disease. The review reports that a few included studies found better diagnostic precision when clinicians used AI output as decision support rather than relying on the algorithm alone, and argues that this collaboration could matter most where dermatologists are scarce. It also notes that many studies did not report whether clinicians were involved, and calls for clinician training and involvement across the AI lifecycle."
+  },
+  "statement": "The review argues human-AI collaboration is most promising for frontline workers but the evidence comes from a few small studies.",
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "Raising paper caveat: its Table 1 labels most included model-development studies as RCTs; reported accuracies come from mostly retrospective, high-risk-of-bias studies. Area corrected from OpenAlex primary subfield 'Oncology' to 'Dermatology' (OpenAlex subfield 2708): the review covers skin disease broadly, including mpox and burns."
+}

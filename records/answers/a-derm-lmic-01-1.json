@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.2",
+  "id": "a-derm-lmic-01-1",
+  "type": "answer",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "health-equity"
+  ],
+  "answers": "q-derm-lmic-01",
+  "verdict": "partially-answers",
+  "scope": "Retrospective study on a curated US image set (Stanford, pathology-confirmed); not tested on LMIC populations, on locally collected images, or prospectively.",
+  "evidence_ids": [
+    "e-derm-ddi-2022"
+  ],
+  "statement": "On a curated image set with diverse skin tones, fine-tuning dermatology AI models on those images closed the performance gap between light and dark skin.",
+  "source": {
+    "identifier": "PMID:35960806",
+    "licence": "CC-BY-NC",
+    "location": "Abstract",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02"
+}

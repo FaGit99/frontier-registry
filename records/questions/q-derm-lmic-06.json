@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.2",
+  "id": "q-derm-lmic-06",
+  "type": "question",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "infectious-disease"
+  ],
+  "question": "Do AI models for mpox and other infectious skin diseases, built mostly on small or public image sets, keep their accuracy on images from routine clinical settings?",
+  "tier": 1,
+  "status": "proposed",
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Dermatology",
+      "assigned_by": "contributor"
+    },
+    "related_areas": [
+      "Cutaneous Melanoma Detection and Management",
+      "Artificial Intelligence in Healthcare and Education",
+      "AI in cancer detection"
+    ],
+    "document": {
+      "identifier": "PMID:41023774",
+      "title": "Diagnostic performance of artificial intelligence for dermatological conditions: a systematic review focused on low- and middle-income countries to address resource constraints and improve access to specialist care",
+      "year": 2025,
+      "licence": "CC-BY-NC-ND",
+      "openalex_id": "W4414610376",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Results, Table 2 ('Detection of monkeypox from skin images'); Discussion, 'AI in infectious disease dermatology'",
+    "abstract": "Infectious skin diseases such as mpox are a larger share of the burden in many low- and middle-income countries than in high-income ones. The review included five mpox studies reporting accuracies of 88-98%, up to 99.5% for some hybrid models, but notes that these models mostly rely on small, public or synthetic image sets and that external validation is limited. Whether they keep this accuracy on images taken in routine clinics, across diverse populations, remains open."
+  },
+  "statement": "The review notes high reported mpox accuracies resting mostly on small, public or synthetic image sets with limited external validation.",
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "Raising paper caveat: its Table 1 labels most included model-development studies as RCTs; reported accuracies come from mostly retrospective, high-risk-of-bias studies. Area corrected from OpenAlex primary subfield 'Oncology' to 'Dermatology' (OpenAlex subfield 2708): the review covers skin disease broadly, including mpox and burns."
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.2",
+  "id": "e-derm-ddi-2022",
+  "type": "evidence",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "health-equity"
+  ],
+  "supports": "a-derm-lmic-01-1",
+  "kind": "observational",
+  "direction": "supports",
+  "statement": "Stanford team built the Diverse Dermatology Images (DDI) set, pathology-confirmed and spanning skin tones. State-of-the-art models and dermatologists did worse on dark skin and uncommon diseases; fine-tuning models on DDI closed the light-dark gap.",
+  "source": {
+    "identifier": "PMID:35960806",
+    "licence": "CC-BY-NC",
+    "location": "Abstract",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "Daneshjou R et al. Science Advances 2022;8(32):eabq6147. Published before the raising review."
+}

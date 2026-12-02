@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.2",
+  "id": "e-derm-whontd-kenya-qual-2026",
+  "type": "evidence",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "human-ai-collaboration"
+  ],
+  "supports": "q-derm-lmic-04",
+  "kind": "other",
+  "direction": "inconclusive",
+  "statement": "Qualitative study of 36 frontline health workers in Kenya who used the WHO Skin NTDs app in routine work (June-October 2024). They reported more diagnostic confidence and less referral, but also internet dependency, algorithm errors and some deferral to the AI. Diagnostic accuracy was not measured.",
+  "source": {
+    "identifier": "PMID:42447456",
+    "licence": "CC-BY",
+    "location": "Abstract",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "JMIR mHealth uHealth 2026;14:e81829. Bears on the question but does not measure the outcome it asks about."
+}

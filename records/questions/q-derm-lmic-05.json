@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.2",
+  "id": "q-derm-lmic-05",
+  "type": "question",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "patient-outcomes"
+  ],
+  "question": "Does AI-supported skin diagnosis in LMICs improve patient outcomes, such as time to treatment or healing, beyond diagnostic accuracy?",
+  "tier": 3,
+  "status": "proposed",
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Dermatology",
+      "assigned_by": "contributor"
+    },
+    "related_areas": [
+      "Cutaneous Melanoma Detection and Management",
+      "Artificial Intelligence in Healthcare and Education",
+      "AI in cancer detection"
+    ],
+    "document": {
+      "identifier": "PMID:41023774",
+      "title": "Diagnostic performance of artificial intelligence for dermatological conditions: a systematic review focused on low- and middle-income countries to address resource constraints and improve access to specialist care",
+      "year": 2025,
+      "licence": "CC-BY-NC-ND",
+      "openalex_id": "W4414610376",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Results, 'Quality assessment of included studies'",
+    "abstract": "Nearly all studies in the review measured diagnostic metrics such as accuracy, sensitivity and specificity. The authors note that only one included study linked AI predictions to an actual clinical outcome (healing time), and describe this as a broader gap in translational relevance: high accuracy alone does not show that patients are diagnosed or treated sooner or better."
+  },
+  "statement": "The review finds only one study linking dermatology AI predictions to a clinical outcome.",
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "Raising paper caveat: its Table 1 labels most included model-development studies as RCTs; reported accuracies come from mostly retrospective, high-risk-of-bias studies. Area corrected from OpenAlex primary subfield 'Oncology' to 'Dermatology' (OpenAlex subfield 2708): the review covers skin disease broadly, including mpox and burns."
+}

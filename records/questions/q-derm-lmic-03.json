@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.2",
+  "id": "q-derm-lmic-03",
+  "type": "question",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "mobile-health"
+  ],
+  "question": "Do lightweight, offline-capable mobile AI models keep their diagnostic accuracy in real-world use in rural LMIC settings?",
+  "tier": 3,
+  "status": "proposed",
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Dermatology",
+      "assigned_by": "contributor"
+    },
+    "related_areas": [
+      "Cutaneous Melanoma Detection and Management",
+      "Artificial Intelligence in Healthcare and Education",
+      "AI in cancer detection"
+    ],
+    "document": {
+      "identifier": "PMID:41023774",
+      "title": "Diagnostic performance of artificial intelligence for dermatological conditions: a systematic review focused on low- and middle-income countries to address resource constraints and improve access to specialist care",
+      "year": 2025,
+      "licence": "CC-BY-NC-ND",
+      "openalex_id": "W4414610376",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Results, Table 2 ('Real-time or low-resource deployment feasibility'); Discussion, 'Diagnostic accuracy and clinical utility'",
+    "abstract": "Clinics in low-resource settings often have limited computing power and unreliable internet. The review points to lightweight architectures such as MobileNetV2, and to transfer-learning models that can run offline, as a practical route for rural deployment. Its own evidence summary, however, lists only two studies on real-time or low-resource deployment, both mainly about feasibility, and states that their real-world performance is unknown."
+  },
+  "statement": "The review recommends lightweight offline models for rural use but finds only feasibility studies, with real-world performance unknown.",
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "Raising paper caveat: its Table 1 labels most included model-development studies as RCTs; reported accuracies come from mostly retrospective, high-risk-of-bias studies. Area corrected from OpenAlex primary subfield 'Oncology' to 'Dermatology' (OpenAlex subfield 2708): the review covers skin disease broadly, including mpox and burns."
+}

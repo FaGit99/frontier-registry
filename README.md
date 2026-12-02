@@ -2,7 +2,9 @@
 
 An open register of **unanswered research questions**, the **answers** proposed for them, and the **evidence** behind those answers. Anyone can contribute, by hand or with a crawler. Every record has a fixed format, names its source, and says whether a person or a machine produced it.
 
-Pilot domain: **anaesthesia and perioperative care** (34 seed questions from three published research-priority lists and recent ML literature).
+Pilot domains:
+- **Anaesthesia and perioperative care**: 34 seed questions from three published research-priority lists and recent ML literature.
+- **Dermatology**: 6 questions raised by a 2025 systematic review of AI for skin-disease diagnosis in low- and middle-income countries (PMID 41023774), with partial answers and evidence for 3 of them (`q-derm-lmic-*`).
 
 ## How it works
 

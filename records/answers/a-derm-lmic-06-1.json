@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.2",
+  "id": "a-derm-lmic-06-1",
+  "type": "answer",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "infectious-disease"
+  ],
+  "answers": "q-derm-lmic-06",
+  "verdict": "partially-answers",
+  "scope": "One high-income clinic (Melbourne) with external validation, plus a meta-analysis showing most models rest on public datasets; no evidence from routine LMIC clinics.",
+  "evidence_ids": [
+    "e-derm-mpox-melbourne-2024",
+    "e-derm-sti-dl-meta-2025"
+  ],
+  "statement": "Clinic-trained mpox models can hold up on an external validation set in a high-income clinic, but most published models are built on public datasets, so accuracy in routine LMIC clinics is still not shown.",
+  "source": {
+    "identifier": "PMID:40769792",
+    "licence": "CC-BY",
+    "location": "Abstract, interpretation",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02"
+}

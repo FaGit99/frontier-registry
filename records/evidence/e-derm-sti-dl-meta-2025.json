@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.2",
+  "id": "e-derm-sti-dl-meta-2025",
+  "type": "evidence",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "infectious-disease"
+  ],
+  "supports": "a-derm-lmic-06-1",
+  "kind": "systematic-review",
+  "direction": "supports",
+  "statement": "Meta-analysis of deep learning for sexually transmitted infections from skin images: 101 studies, 91 on mpox; pooled mpox sensitivity 0.97 and specificity 0.99, but 85% of studies used public datasets and quality issues limited generalisability to real-world practice.",
+  "source": {
+    "identifier": "PMID:40769792",
+    "licence": "CC-BY",
+    "location": "Abstract",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "Lancet Digital Health 2025."
+}

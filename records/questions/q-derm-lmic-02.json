@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.2",
+  "id": "q-derm-lmic-02",
+  "type": "question",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "clinical-validation"
+  ],
+  "question": "How do dermatology AI tools developed on public datasets perform when validated prospectively on patients in LMIC clinical settings?",
+  "tier": 3,
+  "status": "proposed",
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Dermatology",
+      "assigned_by": "contributor"
+    },
+    "related_areas": [
+      "Cutaneous Melanoma Detection and Management",
+      "Artificial Intelligence in Healthcare and Education",
+      "AI in cancer detection"
+    ],
+    "document": {
+      "identifier": "PMID:41023774",
+      "title": "Diagnostic performance of artificial intelligence for dermatological conditions: a systematic review focused on low- and middle-income countries to address resource constraints and improve access to specialist care",
+      "year": 2025,
+      "licence": "CC-BY-NC-ND",
+      "openalex_id": "W4414610376",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Results, 'Quality assessment of included studies'; Discussion, 'Limitations of included studies'; Future directions",
+    "abstract": "Most studies in the review had moderate to high risk of bias: small samples, retrospective designs, reliance on public datasets such as ISIC and HAM10000 without testing on local patients, and little external validation. Reported accuracies were often above 90%, yet the authors state that real-world performance is unknown. They call for external validation and prospective clinical testing in low- and middle-income settings before such tools are relied on."
+  },
+  "statement": "The review finds little external and no prospective clinical validation of dermatology AI in LMIC settings.",
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "Raising paper caveat: its Table 1 labels most included model-development studies as RCTs; reported accuracies come from mostly retrospective, high-risk-of-bias studies. Area corrected from OpenAlex primary subfield 'Oncology' to 'Dermatology' (OpenAlex subfield 2708): the review covers skin disease broadly, including mpox and burns."
+}

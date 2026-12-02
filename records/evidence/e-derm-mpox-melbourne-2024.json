@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.2",
+  "id": "e-derm-mpox-melbourne-2024",
+  "type": "evidence",
+  "domain": [
+    "dermatology",
+    "machine-learning",
+    "infectious-disease"
+  ],
+  "supports": "a-derm-lmic-06-1",
+  "kind": "observational",
+  "direction": "supports",
+  "statement": "Models trained on 2,200 images from a Melbourne sexual health centre and web sources to tell mpox from other lesions; on an external validation set ResNet-18 reached AUC 0.990 and DenseNet-121 AUC 0.982.",
+  "source": {
+    "identifier": "PMID:39269753",
+    "licence": "CC-BY",
+    "location": "Abstract",
+    "retrieved": "2026-12-02"
+  },
+  "provenance": {
+    "method": "ai-assisted",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), paper walkthrough",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "notes": "J Med Internet Res 2024;26:e52490. High-income clinic setting."
+}
