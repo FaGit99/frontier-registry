@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.4",
+  "id": "q-anaes-pmid41536646-ai3",
+  "type": "question",
+  "domain": [
+    "anaes"
+  ],
+  "question": "Does acting on EEG-predicted delirium risk, for example by adjusting anaesthesia or monitoring, actually lower postoperative delirium rates?",
+  "tier": 3,
+  "status": "proposed",
+  "context": {
+    "area": {
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "subfield": "Critical Care and Intensive Care Medicine",
+      "assigned_by": "openalex"
+    },
+    "related_areas": [
+      "Intensive Care Unit Cognitive Disorders",
+      "Anesthesia and Sedative Agents",
+      "Anesthesia and Neurotoxicity Research"
+    ],
+    "document": {
+      "identifier": "PMID:41536646",
+      "title": "Point-of-care electroencephalography for prediction of postoperative delirium in older adults undergoing elective surgery: protocol for a prospective cohort study",
+      "year": 2025,
+      "licence": "CC-BY",
+      "openalex_id": "W4417347366",
+      "retrieved": "2026-12-02"
+    },
+    "section": "Discussion, future work",
+    "abstract": "Identifying patients at high risk of postoperative delirium is only useful if something can be done for them. The authors suggest that EEG-guided risk scores could prompt changes to anaesthetic dosing, non-drug prevention measures or closer postoperative observation. They point out that this chain from prediction to better outcomes has not been tested, and that interventional trials in patients flagged by such a model will be needed to establish whether predictive monitoring improves outcomes."
+  },
+  "statement": "The protocol argues that EEG risk prediction would only matter if it leads to prevention, and states that interventional trials are still required to show whether predicted high-risk patients benefit from changed management.",
+  "provenance": {
+    "method": "automated",
+    "contributor": "FaGit99",
+    "tool": "Claude (claude.ai), route-1 test",
+    "model": "claude-opus-5-5"
+  },
+  "created": "2026-12-02",
+  "extensions": {
+    "ai-confidence": "high",
+    "ai-source-text": "pmc-oa-full-text"
+  },
+  "notes": "AI-generated, not yet verified by a person. To verify: open the source, check the question and texts, and add an entry to 'verifications' (see CONTRIBUTING.md)."
+}

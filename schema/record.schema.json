@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/FaGit99/frontier-registry/schema/record.schema.json",
   "title": "Frontier Registry record",
-  "description": "One record = one question, one answer, or one piece of evidence. Questions carry a five-level context (area, related areas, document, section, question); answers and evidence carry a source. Schema 0.3 adds optional 'extensions' (free-form metadata) and 'reviews' (review history).",
+  "description": "One record = one question, one answer, or one piece of evidence. Questions carry a five-level context (area, related areas, document, section, question); answers and evidence carry a source. Schema 0.3 added optional 'extensions' (free-form metadata) and 'reviews' (review history). Schema 0.4 adds 'verifications': people confirming a record against its source, required before an automated (AI-generated) question can leave status 'proposed'.",
   "type": "object",
   "required": [
     "schema_version",
@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.3"
+      "const": "0.4"
     },
     "id": {
       "type": "string",
@@ -409,6 +409,40 @@
             }
           }
         ]
+      }
+    },
+    "verifications": {
+      "type": "array",
+      "description": "Checks of this record against its source by a person, oldest first. Anyone may add one. A record with provenance.method 'automated' counts as unverified until it has a 'confirmed' or 'corrected' entry.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "by",
+          "result"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "by": {
+            "$ref": "#/$defs/username"
+          },
+          "result": {
+            "enum": [
+              "confirmed",
+              "corrected",
+              "rejected"
+            ],
+            "description": "confirmed = matches the source; corrected = matched after this person's edits in the same pull request; rejected = not a genuine open question or not in the source (maintainers then remove the record)."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
       }
     }
   },

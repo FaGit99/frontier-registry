@@ -3,7 +3,7 @@
 Thank you for helping map what we do not yet know. 
 **Licence of contributions.** By opening a pull request you agree that records you submit are dedicated to the public domain under [CC0 1.0](LICENSE-DATA) and that code you submit is licensed under [MIT-0](LICENSE). Submit only what you have the right to release this way: your own words and your own code.
 
-There are three ways to contribute.
+There are four ways to contribute. The quickest is **4. Let an AI do it**.
 
 ## 1. Check whether a question is still open (Tier 0, easiest)
 
@@ -43,6 +43,49 @@ The crawler is a candidate finder, nothing more. It uses fixed phrase patterns a
 - **Anything else:** follow the site's terms and robots.txt. If reuse is not clearly permitted, use `"licence": "pointer-only"` and store only the identifier and your own summary.
 - **Never** copy abstracts or full text into records.
 - **Do not create issues or comments automatically.** Bulk automated activity on GitHub breaks GitHub's Acceptable Use Policies. Submit records as files in a pull request.
+
+## 4. Let an AI do it
+
+You can ask an AI to read a paper, find the questions the paper itself says are open, and submit them. Every question is checked automatically before it becomes a record:
+
+- **grounded:** the AI must quote a short passage from the paper, and the tool confirms it is really there (this catches invented questions). The quote is then discarded, never stored;
+- **own words:** no field may share 8 or more consecutive words with the paper;
+- **format and duplicates:** as for every other record.
+
+The records get `provenance.method: "automated"`, status `proposed`, and count as **unverified** until a person checks them (see "Verify a record" below). Unverified records can be merged; the register shows them with `verified = no`.
+
+**Route A: with your own AI agent** (Claude Code, Codex, Copilot, Cursor, Gemini CLI, …). Open this repository in the agent and say, for example:
+
+> Review PMID:41536646, extract its open questions for domain anaes and submit them. My GitHub username is YOUR_NAME.
+
+The agent follows [AGENTS.md](AGENTS.md): it fetches the paper with `tools/ai_extract.py fetch`, extracts the questions following [tools/ai_prompt.md](tools/ai_prompt.md), builds and checks the records with `tools/ai_extract.py build`, and opens a pull request. No API key is needed beyond your agent. With an API key you can also run everything in one command:
+
+```bash
+export FRONTIER_AI_API_KEY=...   # Anthropic by default; FRONTIER_AI_PROVIDER=openai for any OpenAI-compatible API
+python tools/ai_extract.py run PMID:41536646 --domain anaes --contributor YOUR_NAME --email you@example.org
+```
+
+**Route B: the "Submit a paper" form** (no Git needed, only a GitHub account). Open a new issue, choose *Submit a paper*, and enter the identifier and domain. A GitHub Action runs the extraction, opens the pull request for you, and posts the link on your issue. This route uses the repository's AI key; until the owner has configured one, the form replies that it is not switched on yet. Limits: 3 submissions per person and 20 in total per 24 hours (configurable).
+
+**Which text the AI reads.** The open-access full text from the PMC Open Access Subset (through the BioC API) when available, otherwise the abstract (PubMed, arXiv or OpenAlex). Papers outside the open-access subset therefore yield fewer questions. If you have the right to use a paper's full text, convert it to plain text and pass `--text-file` (route A).
+
+## Verify a record
+
+Anyone can verify an AI-generated record. Open the source, check the question, statement, context abstract, section and tier against it, fix anything that is wrong, and add an entry to `verifications` in the same pull request:
+
+```json
+"verifications": [
+  { "date": "2026-12-03", "by": "YOUR_NAME", "result": "confirmed" }
+]
+```
+
+| `result` | Meaning |
+|---|---|
+| `confirmed` | Matches the source as written |
+| `corrected` | Matches the source after your edits in this pull request |
+| `rejected` | Not a genuine open question, or not in the source; give the reason in `note`. Maintainers then remove or fix the record |
+
+Contributors add verifications; they do not edit `reviews` or `status`. An automated question cannot leave status `proposed` until its latest verification is `confirmed` or `corrected`; the automatic check enforces this.
 
 ## Provenance is mandatory
 
@@ -118,4 +161,11 @@ The automatic check enforces:
 The pull request and git history remain the full record of the discussion; `reviews` is the summary that travels with the record.
 
 **Repository settings (owner):** the check cannot see who opened a pull request, so a pull request could add its author to `MAINTAINERS`. Switch on branch protection for `main` with "Require a pull request before merging", "Require review from Code Owners" (see `.github/CODEOWNERS`) and the "Validate records" status check.
+
+**Switching on route B (owner):**
+
+1. Add the repository secret `FRONTIER_AI_API_KEY` (Settings → Secrets and variables → Actions). Usage is billed to that key.
+2. Optionally set repository variables `FRONTIER_AI_PROVIDER` (`anthropic` or `openai`), `FRONTIER_AI_MODEL`, `FRONTIER_AI_BASE_URL`, `FRONTIER_AI_USER_DAILY`, `FRONTIER_AI_TOTAL_DAILY`.
+3. Tick Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+4. Pull requests opened by the workflow run their checks only after someone with write access clicks "Approve workflows to run" on the pull request (a GitHub safety rule for bot-created pull requests).
 

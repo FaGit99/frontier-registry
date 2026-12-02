@@ -16,7 +16,7 @@ SOURCE = {"identifier": "PMID:12345678", "licence": "pointer-only", "location": 
 
 def question(rid="q-test-01", text="Does treatment X reduce outcome Y in adults after surgery?", status="proposed"):
     return {
-        "schema_version": "0.3", "id": rid, "type": "question", "domain": ["testing"], "question": text,
+        "schema_version": "0.4", "id": rid, "type": "question", "domain": ["testing"], "question": text,
         "tier": 0, "status": status,
         "context": {
             "area": {"domain": "Health Sciences", "field": "Medicine", "subfield": "Dermatology", "assigned_by": "contributor"},
@@ -33,7 +33,7 @@ def question(rid="q-test-01", text="Does treatment X reduce outcome Y in adults 
 
 def answer(rid="a-test-01-1", qid="q-test-01", evidence_ids=("e-test-01",), verdict="partially-answers"):
     return {
-        "schema_version": "0.3", "id": rid, "type": "answer", "domain": ["testing"], "answers": qid,
+        "schema_version": "0.4", "id": rid, "type": "answer", "domain": ["testing"], "answers": qid,
         "verdict": verdict, "scope": "One trial only.", "evidence_ids": list(evidence_ids),
         "statement": "One trial found a small effect in one population.", "source": SOURCE,
         "provenance": PROV, "created": DATE,
@@ -42,7 +42,7 @@ def answer(rid="a-test-01-1", qid="q-test-01", evidence_ids=("e-test-01",), verd
 
 def evidence(rid="e-test-01", supports="a-test-01-1"):
     return {
-        "schema_version": "0.3", "id": rid, "type": "evidence", "domain": ["testing"], "supports": supports,
+        "schema_version": "0.4", "id": rid, "type": "evidence", "domain": ["testing"], "supports": supports,
         "kind": "rct", "direction": "supports", "statement": "Randomised trial, 200 patients, small effect on Y.",
         "source": SOURCE, "provenance": PROV, "created": DATE,
     }

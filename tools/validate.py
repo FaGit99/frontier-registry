@@ -20,7 +20,12 @@ Checks:
        - a question that is closed, partially-closed or already-answered has at least one review
          by someone other than its contributor, and at least one answer with linked evidence
        - every reviewer is listed in the MAINTAINERS file
-  8. warns on near-duplicate question texts (word overlap only; see CONTRIBUTING.md)
+  8. verifications (schema 0.4) are consistent:
+       - verification dates are in order and not before the record was created
+       - an automated (AI-generated) question may leave status "proposed" only after a person
+         has added a "confirmed" or "corrected" verification
+       - a record whose latest verification is "rejected" is reported as a warning for maintainers
+  9. warns on near-duplicate question texts (word overlap only; see CONTRIBUTING.md)
 
 Usage:
   python tools/validate.py                        # check everything
@@ -170,6 +175,39 @@ def check_reviews(records: dict, maintainers: set | None = None) -> list:
     return errors
 
 
+VERIFIED_RESULTS = {"confirmed", "corrected"}
+
+
+def is_verified(rec: dict) -> bool:
+    """True if a person has confirmed the record against its source.
+    Records written by a person (human / ai-assisted) count as verified by their contributor."""
+    if rec.get("provenance", {}).get("method") != "automated":
+        return True
+    checks = rec.get("verifications", [])
+    return isinstance(checks, list) and bool(checks) and checks[-1].get("result") in VERIFIED_RESULTS
+
+
+def check_verifications(records: dict) -> tuple[list, list]:
+    errors, warnings = [], []
+    for rid, (rel, rec) in records.items():
+        checks = rec.get("verifications", [])
+        if not isinstance(checks, list):
+            continue
+        dates = [c.get("date", "") for c in checks]
+        if dates != sorted(dates):
+            errors.append(f"{rel}: verifications must be in date order, oldest first")
+        created = rec.get("created", "")
+        if any(d and created and d < created for d in dates):
+            errors.append(f"{rel}: a verification is dated before the record was created ({created})")
+        if checks and checks[-1].get("result") == "rejected":
+            warnings.append(f"{rid}: latest verification by {checks[-1].get('by')} is 'rejected'; "
+                            "a maintainer should remove or fix the record")
+        if rec.get("type") == "question" and rec.get("status") not in (None, "proposed") and not is_verified(rec):
+            errors.append(f"{rel}: automated question has status '{rec.get('status')}' but no person has verified it; "
+                          "add a 'confirmed' or 'corrected' verification first")
+    return errors, warnings
+
+
 def check_added(records: dict, base: Path, added: list) -> list:
     added = {Path(p).resolve() for p in added}
     return [f"{rel}: new questions must have status 'proposed'; maintainers change status after review"
@@ -196,7 +234,9 @@ def validate(base: Path = ROOT, added: list | None = None) -> tuple[list, list, 
     errors += check_references(records)
     errors += check_reviews(records, load_maintainers(base))
     errors += check_added(records, base, added or [])
-    return errors, find_duplicates(records), records
+    v_errors, v_warnings = check_verifications(records)
+    errors += v_errors
+    return errors, find_duplicates(records) + v_warnings, records
 
 
 def main() -> int:

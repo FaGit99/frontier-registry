@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Generate two views of the records. Both are generated: never edit them by hand.
 
-  register.csv        one row per question (overview); answer_ids and answer_verdicts are
+  register.csv        one row per question (overview); "verified" is "no" for AI-generated (automated)
+                      questions that no person has yet confirmed against the source; answer_ids and answer_verdicts are
                       ';'-separated in the same order, so position i of one belongs to position i of the other
   register_links.csv  one row per question-answer-evidence link (lossless); evidence that bears
                       directly on a question has an empty answer_id
 """
 import csv
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from validate import is_verified  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -33,7 +38,7 @@ def build(base: Path = ROOT) -> tuple[Path, Path]:
     with overview.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["id", "legacy_id", "question", "domain", "tier", "status", "field", "subfield", "raised_in", "section",
-                    "answer_ids", "answer_verdicts", "evidence_records", "contributor", "method"])
+                    "answer_ids", "answer_verdicts", "evidence_records", "contributor", "method", "verified"])
         for r in recs:
             if r["type"] != "question":
                 continue
@@ -44,6 +49,7 @@ def build(base: Path = ROOT) -> tuple[Path, Path]:
                 r["context"]["area"]["field"], r["context"]["area"]["subfield"], r["context"]["document"]["identifier"],
                 r["context"]["section"], ";".join(a["id"] for a in ans), ";".join(a["verdict"] for a in ans), n_ev,
                 r["provenance"]["contributor"], r["provenance"]["method"],
+                "yes" if is_verified(r) else "no",
             ])
 
     links = base / "register_links.csv"

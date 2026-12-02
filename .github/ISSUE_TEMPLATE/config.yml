@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Propose new questions, answers or evidence
     url: https://github.com/FaGit99/frontier-registry/blob/main/CONTRIBUTING.md
-    about: New records are submitted as files in a pull request, not as issues.
+    about: Records are files in a pull request. To have an AI propose questions from a paper, use the "Submit a paper" form above.

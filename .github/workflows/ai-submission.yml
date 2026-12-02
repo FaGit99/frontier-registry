@@ -1,0 +1,83 @@
+# "Submit a paper" issue form -> AI extracts open questions -> pull request.
+#
+# Switched off until the repository owner adds a secret FRONTIER_AI_API_KEY
+# (Settings > Secrets and variables > Actions). Optional repository variables:
+#   FRONTIER_AI_PROVIDER  anthropic (default) or openai (any OpenAI-compatible API)
+#   FRONTIER_AI_MODEL     model name (default for anthropic: claude-sonnet-5-5)
+#   FRONTIER_AI_BASE_URL  base URL for an OpenAI-compatible API
+#   FRONTIER_AI_USER_DAILY / FRONTIER_AI_TOTAL_DAILY  submissions per person / in total per 24 h (3 / 20)
+# Also required: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+#
+# Security: issue text and paper text are untrusted. They are never interpolated into shell commands;
+# tools/ai_issue_submit.py validates them. The AI model has no tools: it only returns JSON, which
+# tools/ai_extract.py checks against the paper and the schema before anything is written.
+name: AI paper submission
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: ai-submission
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    if: startsWith(github.event.issue.title, '[paper]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Check the request
+        id: req
+        env:
+          HAS_KEY: ${{ secrets.FRONTIER_AI_API_KEY != '' }}
+          USER_DAILY: ${{ vars.FRONTIER_AI_USER_DAILY }}
+          TOTAL_DAILY: ${{ vars.FRONTIER_AI_TOTAL_DAILY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python tools/ai_issue_submit.py check --event "$GITHUB_EVENT_PATH" --out "$GITHUB_OUTPUT" --run-url "$RUN_URL"
+
+      - name: Extract open questions with AI
+        if: steps.req.outputs.ok == 'true'
+        env:
+          FRONTIER_AI_API_KEY: ${{ secrets.FRONTIER_AI_API_KEY }}
+          FRONTIER_AI_PROVIDER: ${{ vars.FRONTIER_AI_PROVIDER }}
+          FRONTIER_AI_MODEL: ${{ vars.FRONTIER_AI_MODEL }}
+          FRONTIER_AI_BASE_URL: ${{ vars.FRONTIER_AI_BASE_URL }}
+          IDENT: ${{ steps.req.outputs.identifier }}
+          DOMAIN: ${{ steps.req.outputs.domain }}
+          MAXQ: ${{ steps.req.outputs.max }}
+          AUTHOR: ${{ steps.req.outputs.author }}
+        run: >
+          python tools/ai_extract.py run "$IDENT" --domain "$DOMAIN" --contributor "$AUTHOR"
+          --max-questions "$MAXQ" --route "issue form #$ISSUE" --summary-file summary.json
+
+      - name: Validate
+        if: steps.req.outputs.ok == 'true'
+        run: python tools/validate.py
+
+      - name: Open pull request
+        if: steps.req.outputs.ok == 'true'
+        env:
+          BRANCH: ${{ steps.req.outputs.branch }}
+          AUTHOR: ${{ steps.req.outputs.author }}
+        run: python tools/ai_issue_submit.py publish --summary summary.json --issue "$ISSUE" --branch "$BRANCH" --author "$AUTHOR"
+
+      - name: Report failure
+        if: failure() && steps.req.outputs.ok == 'true'
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python tools/ai_issue_submit.py failure --summary summary.json --issue "$ISSUE" --run-url "$RUN_URL"
